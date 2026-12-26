@@ -1,5 +1,5 @@
 """Score saved answers (no GPU needed):  python run_eval.py [--questions data/questions.csv] [--answers data/answers.jsonl]"""
-import argparse, csv, json, os, random, re
+import math, argparse, csv, json, os, random, re
 from ncdlens import SYSTEMS, is_nf, norm
 
 def load_questions(path):
@@ -109,6 +109,29 @@ def benchmark(path, answers):
         if r and not right_number(r["answer"], q["answer"]):
             print(f"- {q['doc']} {q['question'][:90]} | expected {q['answer']} | got {r['answer'][:60]} [{r['status']}]")
 
+def final(answers):
+    """The last run: 30 questions fixed before the run on two new prospectuses, then the earlier questions with the final system."""
+    first = [json.loads(l) for l in open("data/answers_full.jsonl", encoding="utf-8") if l.strip()]
+    old, new = load_questions("data/questions.csv"), load_questions("data/fresh.csv")
+    score = lambda qs, rows, s: {q["id"]: grade(q, r) for q in qs for r in rows if r["system"] == s and r["id"] == q["id"]}
+    pick = lambda rows, name: [r for r in rows if r.get("set") == name]
+    show = lambda title, g: print(f"{title:<62} right {list(g.values()).count('right')}/{len(g)}, wrong {list(g.values()).count('wrong')}, refused {list(g.values()).count('refused')}")
+    print("\nNever-seen prospectuses, first attempt on each:")
+    pooled = {}
+    for s in ("pdf_text_ocr", "ncd_lens"):
+        a, b = score(old, pick(first, "holdout_full"), s), score(new, pick(answers, "fresh"), s)
+        show(f"{s}: Capri and IIFL (30)", a); show(f"{s}: Edelweiss and Indel (30)", b); show(f"{s}: all four (60)", {**a, **b}); pooled[s] = {**a, **b}
+    x = sum(pooled["ncd_lens"][i] == "right" != pooled["pdf_text_ocr"][i] for i in pooled["ncd_lens"]); y = sum(pooled["pdf_text_ocr"][i] == "right" != pooled["ncd_lens"][i] for i in pooled["ncd_lens"])
+    print(f"Only ncd_lens right: {x}, only pdf_text_ocr right: {y}, exact McNemar p = {min(1, 2 * sum(math.comb(x + y, k) for k in range(min(x, y) + 1)) / 2 ** (x + y)):.4f}")
+    show("ncd_lens without the table step: Edelweiss and Indel (30)", score(new, pick(answers, "fresh"), "ncd_lens, without the table step"))
+    print("\nMistakes on the Edelweiss and Indel questions:")
+    for q in new:
+        r = next(r for r in pick(answers, "fresh") if r["system"] == "ncd_lens" and r["id"] == q["id"])
+        if grade(q, r) != "right": print(f"- {q['id']} {q['question']} | expected {q['answer']} | got {r['answer']} [{r['status']}]")
+    print("\nFinal system on questions used to improve it (not a test, a check that nothing broke):")
+    for s in ("pdf_text_ocr", "ncd_lens"): show(f"{s}: Capri and IIFL (30)", score(old, pick(answers, "holdout_v2"), s))
+    comparisons("data/comparisons.csv", pick(answers, "comparisons_v2"))
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(); p.add_argument("--questions", default="data/questions.csv"); p.add_argument("--answers", default="data/answers.jsonl")
     a = p.parse_args(); qs = load_questions(a.questions); ans = [json.loads(l) for l in open(a.answers, encoding="utf-8") if l.strip()]
@@ -116,7 +139,9 @@ if __name__ == "__main__":
     mistakes(qs, ans); json.dump(out, open("results.json", "w"), indent=1)
     if os.path.exists("data/answers_full.jsonl"):
         full = [json.loads(l) for l in open("data/answers_full.jsonl", encoding="utf-8") if l.strip()]
-        print("\nSame held-back questions, but searching every page of both prospectuses:")
+        print("\nThe 30 held-back questions (Capri and IIFL), but searching every page of both prospectuses:")
         report(qs, [x for x in full if x.get("set") == "holdout_full"], "holdout"); benchmark("data/financebench_29.csv", full)
     if os.path.exists("data/answers_comparisons.jsonl"):
         comparisons("data/comparisons.csv", [json.loads(l) for l in open("data/answers_comparisons.jsonl", encoding="utf-8") if l.strip()])
+    if os.path.exists("data/answers_v2.jsonl"):
+        final([json.loads(l) for l in open("data/answers_v2.jsonl", encoding="utf-8") if l.strip()])

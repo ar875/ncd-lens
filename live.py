@@ -4,6 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import pymupdf
 from PIL import Image
+import tables
 from finder import Pages, terms
 from ncdlens import NCDLens, P_PAGE, STRIPS, NF, is_nf
 
@@ -110,6 +111,9 @@ class LiveLens(NCDLens):
     def search(self, q, docs=None, k=4):
         docs, c = list(docs or self.pages), terms(q)
         ranked = sorted(((s, d, i) for d in docs for i, s in enumerate(self.found[d].scores(c))), key=lambda x: -x[0])
+        if tables.question(q) and not getattr(self, "no_tables", False):   # coupon questions: the table of all series comes first
+            summary = [x for x in ranked if tables.is_summary(self.pages[x[1]][x[2]].get("find", self.pages[x[1]][x[2]]["pdf_text"]))][:2]
+            ranked = summary + [x for x in ranked if x not in summary]
         out = [self.pages[d][i] for _, d, i in ranked[:k]]
         for d in docs if len(docs) == 1 else []:       # an issue's key facts are on its cover
             cover = self.pages[d][0]

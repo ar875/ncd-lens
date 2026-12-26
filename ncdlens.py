@@ -1,5 +1,6 @@
 """NCD-Lens: find, read twice, check. Patram 1.5 does all document reading and answering."""
 import hashlib, json, math, re, time
+import tables
 from collections import Counter
 from pathlib import Path
 
@@ -302,6 +303,10 @@ class NCDLens:
         field = FIELD.get(system, "text")
         out = {"answer": NF, "doc": None, "page": None, "status": "not found",
                "searched": [[p["doc"], p["page"]] for p in self.index[field].search(q, docs, k)]}
+        if tables.question(q) and not getattr(self, "no_tables", False):    # one cell of a coupon table: match its row and column in code
+            for p in self.index[field].search(q, docs, k):
+                a = tables.lookup(q, p[field])
+                if a: return dict(out, answer=a, doc=p["doc"], page=p["page"], status="matched in the table by code")
         weak = None
         for p, a, status in self._pages(q, system, docs, k):
             r = dict(out, answer=a, doc=p["doc"], page=p["page"], status=status)

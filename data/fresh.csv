@@ -1,0 +1,31 @@
+id,split,type,question,answer,doc,page,checked_by_human
+f01,fresh,fact,Who is the registrar to the Indel Money issue?,MUFG Intime,indel_2026,1,no
+f02,fresh,fact,Who is the debenture trustee for the Edelweiss Financial Services issue?,Beacon,edelweiss_2025,1,no
+f03,fresh,fact,When does the Edelweiss Financial Services issue open?,"September 24, 2025",edelweiss_2025,1,no
+f04,fresh,fact,When does the Indel Money issue close?,"August 31, 2026",indel_2026,1,no
+f05,fresh,fact,What is the base issue size of the Indel Money issue?,"25,000 lakh",indel_2026,1,no
+f06,fresh,fact,What credit rating was given to the Indel Money NCDs?,IND A-,indel_2026,1,no
+f07,fresh,fact,Who is the legal advisor to the Edelweiss Financial Services issue?,JSA,edelweiss_2025,75,no
+f08,fresh,fact,"How many branches did Indel Money have as on June 30, 2026?",397,indel_2026,37,no
+f09,fresh,fact,"Who is the statutory auditor of Edelweiss Financial Services, according to the cover page?",Nangia,edelweiss_2025,1,no
+f10,fresh,table,What is the coupon on the 120-month Edelweiss Financial Services NCD with annual interest?,10.25%,edelweiss_2025,985,no
+f11,fresh,table,What is the coupon on the 36-month Edelweiss Financial Services NCD with monthly interest?,9.12%,edelweiss_2025,985,no
+f12,fresh,table,What is the effective yield for Series IX of the Edelweiss Financial Services NCDs?,10.24%,edelweiss_2025,985,no
+f13,fresh,table,What is the maturity amount per NCD for Series V of the Edelweiss Financial Services NCDs?,"1,313.30",edelweiss_2025,985,no
+f14,fresh,table,What is the coupon on the 60-month Edelweiss Financial Services NCD with annual interest?,10.00%,edelweiss_2025,985,no
+f15,fresh,table,What is the coupon on the 60-month Indel Money NCD?,11.00%,indel_2026,509,no
+f16,fresh,table,What is the coupon on the 72-month Indel Money NCD with monthly interest?,11.50%,indel_2026,509,no
+f17,fresh,table,What is the effective yield for Series III of the Indel Money NCDs?,9.91%,indel_2026,509,no
+f18,fresh,table,What is the maturity amount per NCD for Series VIII of the Indel Money NCDs?,2001.70,indel_2026,509,no
+f19,fresh,table,What is the coupon on the 400-day Indel Money NCD with monthly interest?,9.00%,indel_2026,509,no
+f20,fresh,scan,"What were the total assets of Edelweiss Financial Services in its standalone balance sheet as at 31 March 2023, in rupees million?","107,185.86|1,07,185.86",edelweiss_2025,815,no
+f21,fresh,scan,"What was the profit for the year ended 31 March 2023 in the standalone statement of profit and loss of Edelweiss Financial Services, in rupees million?","23,882.47",edelweiss_2025,816,no
+f22,fresh,scan,"What were the total assets of Edelweiss Financial Services in its consolidated balance sheet as at 31 March 2023, in rupees million?","4,40,642.67|440,642.67",edelweiss_2025,519,no
+f23,fresh,scan,Who signed the Crisil rating letter to Edelweiss Financial Services as Director - Crisil Ratings?,Nivedita Shibu,edelweiss_2025,1064,no
+f24,fresh,scan,"What penalty did SEBI impose in the matter of inspection of Beacon Trusteeship, according to the consent letter in the Indel Money prospectus?","3,00,000|300,000",indel_2026,614,no
+f25,fresh,scan,"What were the finance costs for the year ended 31 March 2023 in the standalone statement of profit and loss of Edelweiss Financial Services, in rupees million?","3,027.37",edelweiss_2025,816,no
+f26,fresh,across,"Which pays the higher coupon on its 36-month NCD with monthly interest, Indel Money or Edelweiss Financial Services?",Indel!!Edelweiss,,,no
+f27,fresh,across,"Which is larger in total, the Indel Money issue or the Edelweiss Financial Services issue?",Indel!!Edelweiss,,,no
+f28,fresh,across,Which debenture trustee do the Indel Money and Edelweiss Financial Services issues have in common?,Beacon,,,no
+f29,fresh,unanswerable,What is the coupon on the 84-month Edelweiss Financial Services NCD?,,,,no
+f30,fresh,unanswerable,What is the coupon on the 48-month Indel Money NCD?,,,,no
