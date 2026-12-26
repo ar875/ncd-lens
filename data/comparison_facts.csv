@@ -1,0 +1,91 @@
+id,issuer,fact
+c01,Nido,"December 17, 2024"
+c01,Sammaan,"September 6, 2024"
+c02,Adani,"January 19, 2026"
+c02,Capri,"April 28, 2026"
+c03,Nido,"December 17, 2024"
+c03,Piramal,"October 19, 2023"
+c04,Nido,"December 31, 2024"
+c04,Sammaan,"September 19, 2024"
+c05,Piramal,"1,000 crore"
+c05,Sammaan,250 crore
+c06,Nido,"1,000 million"
+c06,Ugro,"20,000 lakh"
+c07,Piramal,200 crore
+c07,Sammaan,125 crore
+c08,Capri,"5,000 million"
+c08,Ugro,"20,000 lakh"
+c09,Nido,KFIN
+c09,Power,KFIN
+c10,Adani,MUFG Intime
+c10,Capri,MUFG Intime
+c11,Capri,IDBI
+c11,Sammaan,IDBI
+c12,Adani,Catalyst
+c12,Capri,IDBI
+c12,Icl,MITCON
+c12,Iifl_2025,Vardhman
+c12,Iifl_2026,Vardhman
+c12,Nido,Beacon
+c12,Power,Beacon
+c12,Piramal,IDBI
+c12,Sammaan,IDBI
+c12,Ugro,MITCON
+c13,Adani,8.60%
+c13,Nido,9.50%
+c14,Iifl_2026,8.52%
+c14,Nido,9.58%
+c15,Adani,8.90%
+c15,Nido,10.50%
+c16,Capri,9.50%
+c16,Nido,11.00%
+c17,Adani,8.90%
+c17,Piramal,9.20%
+c18,Iifl_2025,500 crore
+c18,Iifl_2026,"2,000 crore"
+c19,Icl,Cameo
+c19,Power,KFIN
+q58,Adani,"January 19, 2026"
+q58,Power,"January 30, 2026"
+q59,Iifl_2025,500 crore
+q59,Iifl_2026,"2,000 crore"
+q59,Power,"5,000 crore"
+q60,Piramal,IDBI
+q60,Sammaan,IDBI
+q61,Adani,Catalyst
+q61,Capri,IDBI
+q61,Icl,MITCON
+q61,Iifl_2025,Vardhman
+q61,Iifl_2026,Vardhman
+q61,Nido,Beacon
+q61,Power,Beacon
+q61,Piramal,IDBI
+q61,Sammaan,IDBI
+q61,Ugro,MITCON
+q62,Iifl_2025,"April 7, 2025"
+q62,Iifl_2026,"February 17, 2026"
+q62,Power,"January 16, 2026"
+q63,Adani,8.90%
+q63,Iifl_2025,10.25%
+q63,Iifl_2026,9.00%
+q64,Icl,12.25%
+q64,Nido,10.00%
+q65,Adani,Catalyst
+q65,Capri,IDBI
+q65,Icl,MITCON
+q65,Iifl_2025,Vardhman
+q65,Iifl_2026,Vardhman
+q65,Nido,Beacon
+q65,Power,Beacon
+q65,Piramal,IDBI
+q65,Sammaan,IDBI
+q65,Ugro,MITCON
+h25,Capri,"April 15, 2026"
+h25,Iifl_2025,"April 7, 2025"
+h25,Iifl_2026,"February 17, 2026"
+h26,Capri,MUFG Intime
+h26,Iifl_2025,MUFG Intime
+h26,Iifl_2026,MUFG Intime
+h27,Capri,9.30%
+h27,Iifl_2025,10.25%
+h27,Iifl_2026,9.00%

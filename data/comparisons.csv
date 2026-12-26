@@ -1,0 +1,32 @@
+id,split,type,question,answer,doc,page,checked_by_human
+q58,seen before,compare,"Which closes first, the Adani Enterprises issue or the PFC issue?",Adani!!PFC|Power Finance,,,no
+q59,seen before,compare,"Which is larger in total, the IIFL Finance Tranche I issue or the PFC Tranche I issue?",PFC|Power Finance!!IIFL,,,no
+q60,seen before,compare,Which trustee is shared by the Sammaan Capital and Piramal issues?,IDBI Trusteeship,,,no
+q61,seen before,compare,Which issuers use Beacon Trusteeship as debenture trustee?,Power Finance|PFC&&Nido!!Adani!!ICL!!Ugro!!Piramal!!Sammaan!!IIFL,,,no
+q62,seen before,compare,"Which opened later, the IIFL Finance issue or the PFC issue?",IIFL!!PFC|Power Finance,,,no
+q63,seen before,compare,"Which pays the higher coupon on its 60-month NCD with annual interest, IIFL Finance or Adani Enterprises?",IIFL!!Adani,,,no
+q64,seen before,compare,"Which pays the higher coupon on its 36-month NCD with annual interest, ICL Fincorp or Nido Home Finance?",ICL!!Nido,,,no
+q65,seen before,compare,Which issuers use MITCON Credentia as debenture trustee?,Ugro&&ICL!!Adani!!Nido!!Piramal!!Sammaan!!IIFL!!PFC|Power Finance,,,no
+h25,seen before,compare,"Which opened first, the Capri Global issue or the IIFL Finance issue?",IIFL!!Capri,,,no
+h26,seen before,compare,Which registrar is shared by the Capri Global and IIFL Finance issues?,MUFG Intime,,,no
+h27,seen before,compare,"Which pays the higher coupon on its 60-month NCD with annual interest, Capri Global or IIFL Finance?",IIFL!!Capri,,,no
+c01,new,compare,"Which opened first, the Nido Home Finance issue or the Sammaan Capital issue?",Sammaan!!Nido,,,no
+c02,new,compare,"Which closes later, the Capri Global issue or the Adani Enterprises issue?",Capri!!Adani,,,no
+c03,new,compare,"Which opened earlier, the Piramal issue or the Nido Home Finance issue?",Piramal!!Nido,,,no
+c04,new,compare,"Which closed first, the Sammaan Capital issue or the Nido Home Finance issue?",Sammaan!!Nido,,,no
+c05,new,compare,"Which is larger in total, the Piramal Tranche I issue or the Sammaan Capital Tranche I issue?",Piramal!!Sammaan,,,no
+c06,new,compare,"Which is larger in total, the Nido Home Finance issue or the Ugro Capital issue?",Ugro!!Nido,,,no
+c07,new,compare,"Which has the smaller base issue size, Sammaan Capital or Piramal?",Sammaan!!Piramal,,,no
+c08,new,compare,"Which is larger in total, the Capri Global Tranche I issue or the Ugro Capital issue?",Capri!!Ugro,,,no
+c09,new,compare,Which registrar is shared by the PFC and Nido Home Finance issues?,KFIN|KFINTECHNOLOGIES,,,no
+c10,new,compare,Which registrar is shared by the Adani Enterprises and Capri Global issues?,MUFG Intime,,,no
+c11,new,compare,Which debenture trustee do the Capri Global and Sammaan Capital issues have in common?,IDBI Trusteeship,,,no
+c12,new,compare,Which issuers use IDBI Trusteeship as debenture trustee?,Piramal&&Sammaan&&Capri!!Adani!!ICL!!Nido!!Ugro!!IIFL!!PFC|Power Finance,,,no
+c13,new,compare,"Which pays the higher coupon on its 24-month NCD with annual interest, Adani Enterprises or Nido Home Finance?",Nido!!Adani,,,no
+c14,new,compare,"Which pays the higher coupon on its 36-month NCD with monthly interest, the IIFL Finance 2026 issue or Nido Home Finance?",Nido!!IIFL,,,no
+c15,new,compare,"Which pays the lower coupon on its 60-month NCD with annual interest, Adani Enterprises or Nido Home Finance?",Adani!!Nido,,,no
+c16,new,compare,"Which pays the higher coupon on its 120-month NCD with annual interest, Capri Global or Nido Home Finance?",Nido!!Capri,,,no
+c17,new,compare,"Which pays the higher coupon on its 5-year NCD with annual interest, Piramal or Adani Enterprises?",Piramal!!Adani,,,no
+c18,new,compare,"Which is larger in total, the IIFL Finance 2026 issue or the IIFL Finance 2025 issue?",2026!!2025,,,no
+c19,new,unanswerable,Which registrar is shared by the ICL Fincorp and PFC issues?,,,,no
+c20,new,unanswerable,"Which closes first, the Capri Global issue or the Bajaj Finance issue?",,,,no

@@ -1,0 +1,103 @@
+id,split,type,question,answer,doc,page,checked_by_human
+q01,test,fact,Who is the debenture trustee for the IIFL Finance NCD issue?,Vardhman Trusteeship,iifl_2026,1,no
+q02,test,fact,On what date does the IIFL Finance issue close?,March 4 2026|March 04 2026|4 March 2026,iifl_2026,1,no
+q03,dev,fact,Who is the registrar to the IIFL Finance issue?,MUFG Intime,iifl_2026,1,no
+q04,test,fact,What is the base issue size of the IIFL Finance Tranche I issue?,500 crore,iifl_2026,1,no
+q05,test,fact,Who is the debenture trustee for the PFC issue?,Beacon Trusteeship,pfc_2026,1|262|266,no
+q06,dev,fact,When does the PFC Tranche I issue open?,January 16 2026|16 January 2026,pfc_2026,1|76,no
+q07,test,fact,When does the PFC Tranche I issue close?,January 30 2026|30 January 2026,pfc_2026,1|76,no
+q08,test,fact,"What is the total Tranche I issue limit for PFC, including the green shoe option?",5000 crore,pfc_2026,1,no
+q09,dev,fact,Who is the debenture trustee for the Sammaan Capital issue?,IDBI Trusteeship,sammaan,1|8|183|187,no
+q10,test,fact,When does the Sammaan Capital issue open?,September 6 2024|6 September 2024,sammaan,1|78,no
+q11,test,fact,What is the base issue size of the Sammaan Capital Tranche I issue?,125 crore|12500 lakh,sammaan,1,no
+q12,dev,fact,Who is the registrar to the Piramal issue?,Link Intime,piramal_2023,1|79,no
+q13,test,fact,What is the date of the Piramal Tranche I Prospectus?,October 16 2023|16 October 2023,piramal_2023,1,no
+q14,test,fact,When does the Piramal issue close?,November 2 2023|November 02 2023|2 November 2023,piramal_2023,1|81,no
+q15,dev,fact,Who is the debenture trustee for the Nido Home Finance issue?,Beacon Trusteeship,nido_2024,1,no
+q16,test,fact,What credit rating did CRISIL give the Nido Home Finance NCDs?,A+,nido_2024,1|113|154|292|296,no
+q17,test,fact,When does the Nido Home Finance issue close?,December 31 2024|31 December 2024,nido_2024,1|242,no
+q18,dev,fact,Who is the debenture trustee for the ICL Fincorp issue?,MITCON,icl_fincorp_2024,1|38|386|389,no
+q19,test,fact,What credit rating do the ICL Fincorp NCDs have?,BBB-|BBB minus,icl_fincorp_2024,1,no
+q20,test,fact,Who is the registrar to the ICL Fincorp issue?,Cameo,icl_fincorp_2024,1,no
+q21,dev,fact,Who is the debenture trustee for the Adani Enterprises issue?,Catalyst Trusteeship,adani_2026,1,no
+q22,test,fact,What is the minimum application amount in the Adani Enterprises issue?,10000,adani_2026,2,no
+q23,test,fact,What minimum security cover must Adani Enterprises maintain?,110,adani_2026,4|6,no
+q24,dev,fact,Which is the designated stock exchange for the Adani Enterprises issue?,BSE,adani_2026,3,no
+q25,test,table,What is the coupon rate for Series III of the Adani Enterprises NCDs?,8.48,adani_2026,6,no
+q26,test,table,What coupon does Adani Enterprises pay on the 60-month NCD with annual interest?,8.90,adani_2026,6,no
+q27,dev,table,What is the redemption amount per NCD for Series VIII of the Adani Enterprises issue?,1531.95,adani_2026,6,no
+q28,test,table,What is the effective yield for Series I of the Adani Enterprises NCDs?,8.60,adani_2026,6,no
+q29,test,fact,Who is the debenture trustee for the Ugro Capital issue?,MITCON,ugro,1,no
+q30,test,fact,What is the base issue size of the Ugro Capital issue?,10000 lakh|100 crore,ugro,1,no
+q31,test,table,What is the coupon rate for Series II of the IIFL Finance NCDs?,8.52,iifl_2026,139,no
+q32,dev,table,What is the effective yield on the 24-month IIFL Finance NCD with annual interest?,8.69,iifl_2026,139,no
+q33,test,table,What is the coupon on the 10-year PFC NCD with annual interest for Category III investors?,7.10,pfc_2026,78,no
+q34,test,table,What is the issue price of the PFC zero coupon NCD for Category IV investors?,50780,pfc_2026,78,no
+q35,dev,table,What is the coupon rate on the 5-year Piramal NCD?,9.20,piramal_2023,83,no
+q36,test,table,What is the effective yield for Series IV of the Piramal NCDs?,9.34,piramal_2023,83,no
+q37,test,table,What is the coupon on the 36-month Sammaan Capital NCD with monthly interest for Categories I and II?,9.02,sammaan,83,no
+q38,dev,table,What is the redemption amount per NCD for Series VI of the Sammaan Capital NCDs for Categories III and IV?,1327.38,sammaan,83,no
+q39,test,table,What is the coupon on the 120-month Nido Home Finance NCD with monthly interest?,10.49,nido_2024,231,no
+q40,test,table,What is the redemption amount per NCD for Series VIII of the Nido Home Finance NCDs?,1648.17,nido_2024,231,no
+q41,dev,table,What is the effective yield for Option X of the ICL Fincorp NCDs?,13.73,icl_fincorp_2024,303,no
+q42,test,table,What is the coupon rate for Option IV of the ICL Fincorp NCDs?,12.50,icl_fincorp_2024,303,no
+q43,test,table,What is the coupon rate on the 30-month Ugro Capital NCD?,10.40,ugro,223|209,no
+q44,dev,table,What is the effective yield for Series II of the Ugro Capital NCDs?,10.75,ugro,223|209,no
+q45,test,scan,For how many months is Brickwork's rating letter for the IIFL Finance NCDs valid?,twelve|12,iifl_2026,246,no
+q46,test,scan,Who at IIFL Finance was the Brickwork rating letter addressed to?,Kapish Jain,iifl_2026,246,no
+q47,dev,scan,What is the Client ID on Beacon Trusteeship's consent letter for the PFC issue?,BTL5295,pfc_2026,262,no
+q48,test,scan,"On what date was Beacon Trusteeship's SEBI registration renewed, according to its declaration for the PFC issue?",September 12 2024|12 September 2024,pfc_2026,266,no
+q49,test,scan,Who at PFC was the Crisil rating letter addressed to?,Alok Ranjan Mallick,pfc_2026,211,no
+q50,dev,scan,"What is the reference number of CRISIL's rating letter dated November 08, 2024 for Nido Home Finance?",168551741,nido_2024,296,no
+q51,test,scan,Who is the contact person at MITCON Credentia in its consent letter for the ICL Fincorp issue?,Vaishali Urkude,icl_fincorp_2024,386,no
+q52,test,scan,"What is the date of registration or renewal of MITCON Credentia with SEBI, as declared for the ICL Fincorp issue?",March 17 2022|17 March 2022,icl_fincorp_2024,389,no
+q53,dev,scan,Who is the compliance officer of IDBI Trusteeship in its consent letter for the Sammaan Capital issue?,Sumit Panjabi,sammaan,183,no
+q54,test,scan,"What is the SEBI registration date of IDBI Trusteeship, as declared for the Sammaan Capital issue?",14.02.2017|February 14 2017|14 February 2017,sammaan,187,no
+q55,test,scan,What is the reference number of IDBI Trusteeship's consent letter for the Piramal issue?,57054,piramal_2023,174,no
+q56,dev,scan,"What was Ugro Capital's capital adequacy ratio in FY24, according to India Ratings?",20.8,ugro,360,no
+q57,test,scan,"What was Ugro Capital's return on average assets in FY23, according to India Ratings?",1.4,ugro,360,no
+q58,test,across,"Which closes first, the Adani Enterprises issue or the PFC issue?",Adani!!PFC|Power Finance,,,no
+q59,test,across,"Which is larger in total, the IIFL Finance Tranche I issue or the PFC Tranche I issue?",PFC|Power Finance!!IIFL,,,no
+q60,dev,across,Which trustee is shared by the Sammaan Capital and Piramal issues?,IDBI Trusteeship,,,no
+q61,test,across,Which issuers use Beacon Trusteeship as debenture trustee?,Power Finance|PFC&&Nido!!Adani!!ICL!!Ugro!!Piramal!!Sammaan!!IIFL,,,no
+q62,test,across,"Which opened later, the IIFL Finance issue or the PFC issue?",IIFL!!PFC|Power Finance,,,no
+q63,dev,across,"Which pays the higher coupon on its 60-month NCD with annual interest, IIFL Finance or Adani Enterprises?",IIFL!!Adani,,,no
+q64,test,across,"Which pays the higher coupon on its 36-month NCD with annual interest, ICL Fincorp or Nido Home Finance?",ICL!!Nido,,,no
+q65,test,across,Which issuers use MITCON Credentia as debenture trustee?,Ugro&&ICL!!Adani!!Nido!!Piramal!!Sammaan!!IIFL!!PFC|Power Finance,,,no
+q66,test,unanswerable,What coupon will PFC pay on NCDs issued in 2028?,,,,no
+q67,test,unanswerable,What is today's market price of the Adani Enterprises NCDs?,,,,no
+q68,dev,unanswerable,Who is the debenture trustee for the Tata Capital NCD issue?,,,,no
+q69,test,unanswerable,What rating did Moody's give the ICL Fincorp NCDs?,,,,no
+q70,test,unanswerable,How many investors applied for the PFC Tranche I issue?,,,,no
+q71,dev,unanswerable,What is the coupon on the 15-year NCD in the Adani Enterprises issue?,,,,no
+q72,test,unanswerable,What is the personal phone number of the IIFL Finance chairman?,,,,no
+h01,holdout,fact,Who is the debenture trustee for the Capri Global issue?,IDBI Trusteeship,capri_2026,1|7|20|76|183,no
+h02,holdout,fact,Who is the registrar to the Capri Global issue?,MUFG Intime,capri_2026,1|20|76,no
+h03,holdout,fact,When does the Capri Global Tranche I issue open?,April 15 2026|15 April 2026,capri_2026,1,no
+h04,holdout,fact,When does the Capri Global Tranche I issue close?,April 28 2026|28 April 2026,capri_2026,1,no
+h05,holdout,fact,What is the base issue size of the Capri Global Tranche I issue?,1000 million|100 crore,capri_2026,1,no
+h06,holdout,fact,Which is the designated stock exchange for the Capri Global issue?,BSE,capri_2026,1,no
+h07,holdout,fact,Who is the company secretary and compliance officer of Capri Global?,Yashesh Pankaj Bhatt|Yashesh Bhatt,capri_2026,1,no
+h08,holdout,table,What is the coupon rate for Series II of the Capri Global NCDs?,8.80,capri_2026,80,no
+h09,holdout,table,What is the effective yield for Series VI of the Capri Global NCDs?,9.49,capri_2026,80,no
+h10,holdout,table,What is the coupon on the 120-month Capri Global NCD?,9.50,capri_2026,80,no
+h11,holdout,scan,What is the coupon on the Capri Global NCD with ISIN INE180C07213?,9.70,capri_2026,156,no
+h12,holdout,scan,What is the amount in Rs crore of the Capri Global NCD with ISIN INE180C07197?,112.35,capri_2026,156,no
+h13,holdout,scan,What is the total of outstanding NCDs of Capri Global in the Infomerics annexure?,890,capri_2026,156,no
+h14,holdout,scan,"What amount was outstanding to Bank of Baroda on the Capri Global term loan, according to Infomerics?",131.02,capri_2026,157,no
+h15,holdout,scan,What is the total of Capri Global facilities being rated by Infomerics?,9595,capri_2026,159,no
+h16,holdout,scan,Who signed the Infomerics rating letter for Capri Global as Director - Ratings?,Amey Joshi,capri_2026,155,no
+h17,holdout,fact,Who is the debenture trustee for the IIFL Finance issue?,Vardhman Trusteeship,iifl_2025,1,no
+h18,holdout,fact,When does the IIFL Finance Tranche I issue open?,April 7 2025|7 April 2025,iifl_2025,1,no
+h19,holdout,fact,What is the base issue size of the IIFL Finance Tranche I issue?,100 crore,iifl_2025,1,no
+h20,holdout,fact,Which is the designated stock exchange for the IIFL Finance issue?,NSE|National Stock Exchange,iifl_2025,1,no
+h21,holdout,table,What is the coupon rate for Series IX of the IIFL Finance NCDs?,10.25,iifl_2025,133,no
+h22,holdout,table,What is the maturity amount per NCD for Series IV of the IIFL Finance NCDs?,1194.65,iifl_2025,133,no
+h23,holdout,table,What is the effective yield on the 60-month IIFL Finance NCD with monthly interest?,10.03,iifl_2025,133,no
+h24,holdout,table,What is the coupon on the 36-month IIFL Finance NCD with annual interest?,9.75,iifl_2025,133,no
+h25,holdout,across,"Which opened first, the Capri Global issue or the IIFL Finance issue?",IIFL!!Capri,,,no
+h26,holdout,across,Which registrar is shared by the Capri Global and IIFL Finance issues?,MUFG Intime,,,no
+h27,holdout,across,"Which pays the higher coupon on its 60-month NCD with annual interest, Capri Global or IIFL Finance?",IIFL!!Capri,,,no
+h28,holdout,unanswerable,What is the coupon on the 120-month IIFL Finance NCD?,,,,no
+h29,holdout,unanswerable,What rating did Fitch give the Capri Global NCDs?,,,,no
+h30,holdout,unanswerable,Who is the debenture trustee for the Bajaj Finance NCD issue?,,,,no

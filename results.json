@@ -1,0 +1,226 @@
+{
+ "all": {
+  "ocr_only": {
+   "n": 72,
+   "right": 54,
+   "wrong": 10,
+   "refused": 8,
+   "page_found": 57,
+   "page_cited": 48,
+   "paged": 57
+  },
+  "pdf_text": {
+   "n": 72,
+   "right": 46,
+   "wrong": 9,
+   "refused": 17,
+   "page_found": 45,
+   "page_cited": 41,
+   "paged": 57
+  },
+  "pdf_text_ocr": {
+   "n": 72,
+   "right": 58,
+   "wrong": 10,
+   "refused": 4,
+   "page_found": 57,
+   "page_cited": 54,
+   "paged": 57
+  },
+  "read_once": {
+   "n": 72,
+   "right": 65,
+   "wrong": 3,
+   "refused": 4,
+   "page_found": 57,
+   "page_cited": 53,
+   "paged": 57
+  },
+  "read_twice": {
+   "n": 72,
+   "right": 61,
+   "wrong": 3,
+   "refused": 8,
+   "page_found": 57,
+   "page_cited": 49,
+   "paged": 57
+  },
+  "ncd_lens": {
+   "n": 72,
+   "right": 68,
+   "wrong": 1,
+   "refused": 3,
+   "page_found": 57,
+   "page_cited": 54,
+   "paged": 57
+  }
+ },
+ "dev": {
+  "ocr_only": {
+   "n": 22,
+   "right": 17,
+   "wrong": 2,
+   "refused": 3,
+   "page_found": 18,
+   "page_cited": 14,
+   "paged": 18
+  },
+  "pdf_text": {
+   "n": 22,
+   "right": 14,
+   "wrong": 4,
+   "refused": 4,
+   "page_found": 15,
+   "page_cited": 13,
+   "paged": 18
+  },
+  "pdf_text_ocr": {
+   "n": 22,
+   "right": 18,
+   "wrong": 4,
+   "refused": 0,
+   "page_found": 18,
+   "page_cited": 17,
+   "paged": 18
+  },
+  "read_once": {
+   "n": 22,
+   "right": 20,
+   "wrong": 1,
+   "refused": 1,
+   "page_found": 18,
+   "page_cited": 16,
+   "paged": 18
+  },
+  "read_twice": {
+   "n": 22,
+   "right": 19,
+   "wrong": 1,
+   "refused": 2,
+   "page_found": 18,
+   "page_cited": 15,
+   "paged": 18
+  },
+  "ncd_lens": {
+   "n": 22,
+   "right": 22,
+   "wrong": 0,
+   "refused": 0,
+   "page_found": 18,
+   "page_cited": 17,
+   "paged": 18
+  }
+ },
+ "test": {
+  "ocr_only": {
+   "n": 50,
+   "right": 37,
+   "wrong": 8,
+   "refused": 5,
+   "page_found": 39,
+   "page_cited": 34,
+   "paged": 39
+  },
+  "pdf_text": {
+   "n": 50,
+   "right": 32,
+   "wrong": 5,
+   "refused": 13,
+   "page_found": 30,
+   "page_cited": 28,
+   "paged": 39
+  },
+  "pdf_text_ocr": {
+   "n": 50,
+   "right": 40,
+   "wrong": 6,
+   "refused": 4,
+   "page_found": 39,
+   "page_cited": 37,
+   "paged": 39
+  },
+  "read_once": {
+   "n": 50,
+   "right": 45,
+   "wrong": 2,
+   "refused": 3,
+   "page_found": 39,
+   "page_cited": 37,
+   "paged": 39
+  },
+  "read_twice": {
+   "n": 50,
+   "right": 42,
+   "wrong": 2,
+   "refused": 6,
+   "page_found": 39,
+   "page_cited": 34,
+   "paged": 39
+  },
+  "ncd_lens": {
+   "n": 50,
+   "right": 46,
+   "wrong": 1,
+   "refused": 3,
+   "page_found": 39,
+   "page_cited": 37,
+   "paged": 39
+  }
+ },
+ "holdout": {
+  "ocr_only": {
+   "n": 30,
+   "right": 17,
+   "wrong": 7,
+   "refused": 6,
+   "page_found": 24,
+   "page_cited": 16,
+   "paged": 24
+  },
+  "pdf_text": {
+   "n": 30,
+   "right": 17,
+   "wrong": 7,
+   "refused": 6,
+   "page_found": 18,
+   "page_cited": 15,
+   "paged": 24
+  },
+  "pdf_text_ocr": {
+   "n": 30,
+   "right": 18,
+   "wrong": 9,
+   "refused": 3,
+   "page_found": 24,
+   "page_cited": 18,
+   "paged": 24
+  },
+  "read_once": {
+   "n": 30,
+   "right": 27,
+   "wrong": 2,
+   "refused": 1,
+   "page_found": 24,
+   "page_cited": 23,
+   "paged": 24
+  },
+  "read_twice": {
+   "n": 30,
+   "right": 24,
+   "wrong": 1,
+   "refused": 5,
+   "page_found": 24,
+   "page_cited": 20,
+   "paged": 24
+  },
+  "ncd_lens": {
+   "n": 30,
+   "right": 29,
+   "wrong": 0,
+   "refused": 1,
+   "page_found": 24,
+   "page_cited": 23,
+   "paged": 24
+  }
+ }
+}
