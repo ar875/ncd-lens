@@ -15,7 +15,7 @@ Ask a question across many debenture (NCD) prospectuses. Get a short answer with
 
 NCD-Lens alone was right on 16 questions, the baseline alone on 1 (exact McNemar p = 0.0003). On the second set by itself it was 7 to 1, which is not conclusive (p = 0.07).
 
-The second set was fixed in public first: `fresh.csv` was [committed](https://github.com/ar875/ncd-lens/commit/27ea3e7) before the run started, and nothing was changed after seeing the results. By type: coupon tables 10 of 10 (baseline 6), comparisons 3 of 3, no answer 2 of 2, facts 5 of 9 (baseline 4), scanned pages 2 of 6 (baseline 1).
+The second set was fixed in public first: `fresh.csv` was [committed](https://github.com/ar875/ncd-lens/commit/27ea3e7) before the run started, and nothing was changed after seeing the results. Afterwards one of us checked all 30 answers in the key against the PDFs by hand and found no errors. By type: coupon tables 10 of 10 (baseline 6), comparisons 3 of 3, no answer 2 of 2, facts 5 of 9 (baseline 4), scanned pages 2 of 6 (baseline 1).
 
 **What it got wrong there (8 of 30):**
 - Page never found (5): four figures from scanned 2023 financial statements, and a legal adviser's name. It answered NOT FOUND.
@@ -72,7 +72,7 @@ pip install -r requirements.txt        # also needs the tesseract-ocr system pac
 python ask.py --pdfs my_folder/ -q "Who is the debenture trustee?" -q "Which issue closes first?"
 python ask.py --pdfs my_folder/ --general -q "..."      # for documents that are not NCD prospectuses
 ```
-Loading a PDF with hundreds of scanned pages first takes a few minutes of Tesseract, once. On two free T4 GPUs the first question on a new PDF then takes about 2 to 10 minutes, because Patram has to read the pages. Later questions on pages it has already read take seconds.
+Loading a PDF with hundreds of scanned pages first takes a few minutes of Tesseract, once. On two free T4 GPUs the first question on a new PDF then takes about 2 to 10 minutes, because Patram has to read the pages. NOT FOUND is the slowest answer, up to about 17 minutes in our runs, because Patram reads every candidate page before giving up. Later questions on pages it has already read take seconds.
 
 ## How it works
 1. **Read.** Patram turns each page image into Markdown. Covers, printed in 4-6 point type, are read again as three zoomed strips.

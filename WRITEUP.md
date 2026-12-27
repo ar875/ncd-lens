@@ -40,6 +40,6 @@ With the right pages handed to every system (first 30 questions), NCD-Lens got 9
 - One character can matter. It read the rating "IND A-" as "IND A", and both readings agreed.
 - It once gave the closing date of an issuer's previous NCD issue.
 - Calculations: 5 of 13 on FinanceBench, with errors such as giving a ratio as a percentage.
-- On two free T4 GPUs, the first question on a new PDF takes about 2 to 10 minutes.
-- Questions were drafted with an AI assistant, which also checked the answers to all 60 test questions against the pages. No person has checked them independently.
+- On two free T4 GPUs, the first question on a new PDF takes about 2 to 10 minutes. NOT FOUND can take 17, because it reads every candidate page first.
+- Questions were drafted with an AI assistant, which also checked the answers to all 60 test questions against the pages. One of us then checked all 30 Edelweiss and Indel answers by hand and found no errors. The other 30 have had only the AI check.
 - English only.
