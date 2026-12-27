@@ -36,8 +36,10 @@ def terms(q,gloss=True):
                 for t in tok(e):
                     if t not in ("and","of"): c[t]=max(c[t],.7)
     return c
+INDIC=re.compile(r"[\u0900-\u0dff]+")      # Devanagari and the other main Indian scripts
+def indic(s): return INDIC.findall(s)
 class Pages:
-    def __init__(s,texts,head=350):
+    def __init__(s,texts,head=350,tok=tok):
         s.b=[Counter(tok(t)) for t in texts]; s.h=[Counter(tok(t.strip()[:head])) for t in texts]; s.n=len(texts)
         s.L=[sum(c.values()) or 1 for c in s.b]; s.A=sum(s.L)/s.n
         s.num=[len(re.findall(r"\d[\d,]*\.?\d*",t))/(len(t.split())+20) for t in texts]

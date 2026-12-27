@@ -59,6 +59,19 @@ The new questions are about the same ten prospectuses, so this tests new questio
 
 These filings have clean text and almost no scans, so reading the image adds little and the difference is not significant. The page finder put the evidence page in its top four for 27 of 29 questions. A plain BM25 search with the raw question managed 3 of 29.
 
+**5. Other kinds of documents.** 27 questions on five public PDFs that are not prospectuses: a scanned government order, a 58-page Hindi and English programme, a company fact sheet, an RBI circular and a bank's fee schedule. Three questions were asked in Hindi.
+
+| System | Right | Wrong | Refused |
+|---|---|---|---|
+| PDF text, Tesseract on scanned pages | 20 | 5 | 2 |
+| NCD-Lens before the two fixes below | 22 | 1 | 4 |
+| **NCD-Lens** | **26** | **1** | **0** |
+| NCD-Lens, all five PDFs searched together | 24 | 1 | 2 |
+
+**This is a check, not a blind test.** We read the documents to write the questions, and used them to fix two faults before the run: questions in Hindi were searched without their Hindi words, and words like "margin" always triggered a calculation even when the figure was printed. The one wrong answer took a quarter's net profit for the year's.
+
+The fixes came after the results in tables 1 to 4. None of the debenture questions in tables 1 to 3 is in Hindi or asks for such a calculation, except two in the development set, and the page search returns the same pages for them as before. FinanceBench was run again and stayed at 17 of 29.
+
 ## Check the scores (no GPU, a few seconds)
 ```
 python run_eval.py
@@ -81,6 +94,8 @@ Loading a PDF with hundreds of scanned pages first takes a few minutes of Tesser
 4. **Look again.** Patram answers once from its first reading and once from the page image, then the two are compared. If they differ, it is asked to confirm. Every answer carries a label.
 5. **Compare.** A question about several issuers becomes one question per issuer. Fixed rules do the common ones (dates, sizes, coupons, registrars, trustees) and Patram does the rest. Code compares the dates and amounts. Patram is asked to compare only when code can't parse a value.
 
+A question in Hindi is searched in Hindi and in an English translation by Patram. The translation can be poor, so a Hindi question about a document with little readable Hindi text may come back NOT FOUND.
+
 For whole PDFs, `finder.py` first ranks every page by its text (Tesseract for pages with none), and Patram reads only the pages it needs. For growth rates and ratios, Patram writes the sum and code works it out.
 
 **The label helps but is not a guarantee.** With pages chosen in advance, all 66 answers labelled "both readings agree" were right. On whole PDFs it can still be wrong, for example when two pages give different totals or when both readings set up the same wrong calculation.
@@ -98,6 +113,7 @@ For whole PDFs, `finder.py` first ranks every page by its text (Tesseract for pa
 | `data/answers_full.jsonl` | Saved answers for whole PDFs and FinanceBench |
 | `data/comparisons.csv`, `data/comparison_facts.csv`, `data/answers_comparisons.jsonl` | The issuer comparisons, the facts behind them, and the saved answers |
 | `data/fresh.csv`, `data/answers_v2.jsonl` | The 30 Edelweiss and Indel questions, and all answers from the final system |
+| `data/other_docs.csv`, `data/other_sources.csv`, `data/answers_other.jsonl` | The 27 questions on other documents, links to those PDFs, and all answers from that run |
 | `docs/index.html` | The demo page: recorded answers you can browse |
 | `notebooks/try_it.ipynb` | Ask your own questions on Kaggle |
 | `data/financebench_29.csv` | The 29 benchmark questions, from [FinanceBench](https://github.com/patronus-ai/financebench) by Patronus AI, CC BY-NC 4.0 |

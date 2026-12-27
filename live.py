@@ -5,8 +5,9 @@ from pathlib import Path
 import pymupdf
 from PIL import Image
 import tables
-from finder import Pages, terms
-from ncdlens import NCDLens, P_PAGE, STRIPS, NF, is_nf
+from collections import Counter
+from finder import INDIC, Pages, indic, terms
+from ncdlens import NCDLens, P_PAGE, STRIPS, NF, is_nf, norm
 
 P_COVER = ('This is the cover page of a debenture prospectus. Return only one JSON object with the keys '
            '"issuer", "document_date", "issue_size", "face_value", "credit_ratings", "debenture_trustee", '
@@ -14,6 +15,7 @@ P_COVER = ('This is the cover page of a debenture prospectus. Return only one JS
            'Copy each value exactly as printed. Write "NOT FOUND" for anything that is not on this page.')
 CALC = re.compile(r"\b(growth|change in|year-over-year|average|cagr|ratio|margin|working capital|free cash flow|fcf|difference between|turnover|as a (%|percent))\b", re.I)
 COVER_FACT = re.compile(r"trustee|registrar|lead manager|issue (open|close)|size of the", re.I)
+P_ENGLISH = "Translate this question into English. Reply with the English question only.\n\n{q}"
 SHORT = "Reply with the shortest exact answer, copied as printed, and nothing else."
 EXPR = ("The answer needs a calculation. Reply with one arithmetic expression only, using numbers printed there and + - * / ** ( ). "
         "For a percentage, multiply by 100. Example: (120 - 100) / 100 * 100. No words and no units.")
@@ -45,7 +47,11 @@ class Calculator:
     def ask(self, prompt, image=None, max_new_tokens=120):
         if SHORT in prompt and CALC.search(prompt.split("Question:")[-1]):
             raw = self.patram.ask(prompt.replace(SHORT, EXPR, 1), image, max_new_tokens)
-            out = calculate(raw); self.log.append((raw, out)); return out
+            out = calculate(raw); self.log.append((raw, out))
+            if out != NF: return out
+            printed = self.patram.ask(prompt, image, max_new_tokens)      # the figure may simply be printed on the page
+            if image is None and norm(printed) not in norm(prompt.split("Question:")[0]): return NF
+            return printed
         return self.patram.ask(prompt, image, max_new_tokens)
 
 class Page(dict):
@@ -84,7 +90,8 @@ class LiveLens(NCDLens):
     def __init__(self, pdfs, patram, general=False, names=None):
         """pdfs: {name: path}. general=True: any kind of document, no cover handling, neutral prompts."""
         self.reader = patram
-        self.pages, self.found, first = {}, {}, []
+        self.pages, self.texts, self.finders, first = {}, {}, {}, []
+        self.general = general
         for name, path in pdfs.items():
             rows = [Page(self, doc=name, page=i + 1, kind="cover" if i == 0 and not general and len(d) > 8 else "page", pdf_text=p.get_text())
                     for d in [pymupdf.open(path)] for i, p in enumerate(d)]
@@ -95,7 +102,7 @@ class LiveLens(NCDLens):
                 if not saved.exists(): saved.write_text(json.dumps(ocr_many(path, [r["page"] for r in scans])))
                 for r, text in zip(scans, json.loads(saved.read_text())): r["find"] = text
             self.pages[name] = rows
-            self.found[name] = Pages([r.get("find", r["pdf_text"]) for r in rows])
+            self.texts[name] = [r.get("find", r["pdf_text"]) for r in rows]
             if rows[0]["kind"] == "cover":            # read the issuer's name first
                 self.pdfs = pdfs
                 first.append({"doc": name, "page": 1, "kind": "cover", "text": patram.ask(P_COVER, self.image(rows[0]), 700), "strips": [], "pdf_text": "", "tess_text": "", "ocr_text": ""})
@@ -103,14 +110,33 @@ class LiveLens(NCDLens):
         self.calculator = Calculator(patram)
         super().__init__(first, pdfs, self.calculator, None, general)
         self.issuer.update(names or {})
-        self.general = general
         for d, rows in self.pages.items():
             for r in rows: r["issuer"] = self.issuer[d]
         self.index = {f: self for f in self.index}     # every system gets the same pages
 
+    def scores(self, q, docs):
+        """(score, document, page index) for every page. A question in an Indian language is searched in that script and in English."""
+        def rank(kind, make, c):
+            if not self.general or len(docs) == 1:
+                out = []
+                for d in docs:
+                    if (kind, d) not in self.finders: self.finders[kind, d] = make(self.texts[d])
+                    out += [(s, d, i) for i, s in enumerate(self.finders[kind, d].scores(c))]
+                return out
+            key = (kind, tuple(docs))                  # several documents of any kind: rank their pages together
+            where = [(d, i) for d in docs for i in range(len(self.texts[d]))]
+            if key not in self.finders: self.finders[key] = make([self.texts[d][i] for d, i in where])
+            return [(s, d, i) for s, (d, i) in zip(self.finders[key].scores(c), where)]
+        if not INDIC.search(q): return rank("latin", Pages, terms(q))
+        english = self.reader.ask(P_ENGLISH.format(q=q), None, 120)
+        a = rank("latin", Pages, terms(english))
+        b = rank("indic", lambda t: Pages(t, tok=indic), Counter(indic(q)))
+        top = [max(x[0] for x in r) or 1 for r in (a, b)]
+        return [(x[0] / top[0] + y[0] / top[1], x[1], x[2]) for x, y in zip(a, b)]
+
     def search(self, q, docs=None, k=4):
-        docs, c = list(docs or self.pages), terms(q)
-        ranked = sorted(((s, d, i) for d in docs for i, s in enumerate(self.found[d].scores(c))), key=lambda x: -x[0])
+        docs = list(docs or self.pages)
+        ranked = sorted(self.scores(q, docs), key=lambda x: -x[0])
         if tables.question(q) and not getattr(self, "no_tables", False):   # coupon questions: the table of all series comes first
             summary = [x for x in ranked if tables.is_summary(self.pages[x[1]][x[2]].get("find", self.pages[x[1]][x[2]]["pdf_text"]))][:2]
             ranked = summary + [x for x in ranked if x not in summary]

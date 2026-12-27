@@ -132,6 +132,21 @@ def final(answers):
     for s in ("pdf_text_ocr", "ncd_lens"): show(f"{s}: Capri and IIFL (30)", score(old, pick(answers, "holdout_v2"), s))
     comparisons("data/comparisons.csv", pick(answers, "comparisons_v2"))
 
+def other_documents(questions, answers):
+    """Five public documents that are not prospectuses. The questions were written, and the page search corrected, with the documents at hand."""
+    print(f"\nFive other public documents (circular, scanned order, Hindi-English programme, fact sheet, fee schedule), not a blind test: {len(questions)} questions")
+    sets, names = {}, {"fixed": "ncd_lens", "submitted code": "ncd_lens, before", "pdf text + tesseract": "pdf_text_ocr"}
+    for a in answers:
+        if a["set"] != "financebench": sets.setdefault((a["set"], a["system"]), {})[a["id"]] = a
+    for (name, system), by in sets.items():
+        g = [grade(q, by[q["id"]]) for q in questions]
+        hindi = [x for q, x in zip(questions, g) if q["type"] == "hindi"]
+        print(f"searching {name:<10} {names[system]:<21} right {g.count('right')}/{len(g)}, wrong {g.count('wrong')}, refused {g.count('refused')} | asked in Hindi {hindi.count('right')}/{len(hindi)}")
+    gold = {q["id"]: q["answer"] for q in load_questions("data/financebench_29.csv")}
+    for stored, label in (("read_twice", "before the fixes"), ("ncd_lens", "after the fixes")):      # how the notebook named its two runs
+        rows = [a for a in answers if a["set"] == "financebench" and a["system"] == stored]
+        print(f"FinanceBench again, {label}: right {sum(right_number(a['answer'], gold[a['id']]) for a in rows)}/{len(rows)}")
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(); p.add_argument("--questions", default="data/questions.csv"); p.add_argument("--answers", default="data/answers.jsonl")
     a = p.parse_args(); qs = load_questions(a.questions); ans = [json.loads(l) for l in open(a.answers, encoding="utf-8") if l.strip()]
@@ -145,3 +160,5 @@ if __name__ == "__main__":
         comparisons("data/comparisons.csv", [json.loads(l) for l in open("data/answers_comparisons.jsonl", encoding="utf-8") if l.strip()])
     if os.path.exists("data/answers_v2.jsonl"):
         final([json.loads(l) for l in open("data/answers_v2.jsonl", encoding="utf-8") if l.strip()])
+    if os.path.exists("data/answers_other.jsonl"):
+        other_documents(load_questions("data/other_docs.csv"), [json.loads(l) for l in open("data/answers_other.jsonl", encoding="utf-8") if l.strip()])

@@ -1,0 +1,28 @@
+id,doc,page,type,split,question,answer
+o01,202604231645492424,2,text,other,To what percentage of Basic Pay is the Dearness Allowance raised?,60%
+o02,202604231645492424,2,text,other,Who signed the Office Memorandum of the Department of Expenditure?,Samir Kumar Das
+o03,202604231645492424,1,text,other,What is the date of the Department of Atomic Energy endorsement?,"23-04-2026|23.04.2026|23 April 2026|April 23, 2026"
+o04,202604231645492424,2,hindi,other,महंगाई भत्ते की दर 58% से बढ़ाकर कितनी की गई है?,60%|60 प्रतिशत
+o05,202604231645492424,,unanswerable,other,What is the House Rent Allowance rate?,
+o06,2026040830,50|51,table,other,What is the 2026-27 target for noting in Hindi in 'B' Region?,55%
+o07,2026040830,50|51,table,other,What is the target for recruitment of Hindi typing employees and stenographers in 'C' Region?,45%
+o08,2026040830,44|45,table,other,What is the second prize amount for original books in Hindi on engineering and computer science?,"1,25,000"
+o09,2026040830,24|25,text,other,How many TOLICs have been constituted so far?,575
+o10,2026040830,28|29,text,other,In which five countries have TOLICs been constituted?,Mauritius&&UAE|United Arab Emirates&&United Kingdom|UK&&Fiji&&Singapore
+o11,2026040830,51|50,hindi,other,'ग' क्षेत्र में हिंदी में टिप्पण का लक्ष्य कितना है?,35%|35 प्रतिशत
+o12,2026040830,25|24,hindi,other,राजभाषा विभाग द्वारा अब तक कुल कितने नराकास का गठन किया गया है?,575
+o13,fact-sheet,2,table,other,"How many total employees were there on Dec 31, 2025?","337,034"
+o14,fact-sheet,2,table,other,"What was the voluntary attrition for the quarter ended Mar 31, 2026?",12.6%
+o15,fact-sheet,3|5,table,other,"What was the operating margin for the three months ended Dec 31, 2025?",18.4
+o16,fact-sheet,1,table,other,"What share of revenues came from Manufacturing in the quarter ended Dec 31, 2025?",16.7
+o17,fact-sheet,6,table,other,"What was the net profit in rupees crore for the year ended Mar 31, 2026?","29,440"
+o18,fact-sheet,,unanswerable,other,Who is the statutory auditor?,
+o19,NT214007577711839463B9DF08E80F7DBCB6F,1,text,other,From what date do these Amendment Directions come into effect?,"October 01, 2026|October 1, 2026|01 October 2026|1 October 2026"
+o20,NT214007577711839463B9DF08E80F7DBCB6F,1,text,other,By what time at the latest must bulk deposit rates be disclosed on the bank's website?,10:10
+o21,NT214007577711839463B9DF08E80F7DBCB6F,2,text,other,Who signed the RBI directions?,Sudarsana Sahoo
+o22,01102026_FOREIGN_EXCHANGFE_TRANSACTION_RELATED_SERVICEW_CHARGES,3,table,other,What is the LC confirmation charge when the issuing bank is rated BBB- to A+?,0.50%
+o23,01102026_FOREIGN_EXCHANGFE_TRANSACTION_RELATED_SERVICEW_CHARGES,5,table,other,What are the minimum charges for issuing an import letter of credit?,"2,000"
+o24,01102026_FOREIGN_EXCHANGFE_TRANSACTION_RELATED_SERVICEW_CHARGES,6,table,other,What is charged for a merchanting trade transaction?,"25,000"
+o25,01102026_FOREIGN_EXCHANGFE_TRANSACTION_RELATED_SERVICEW_CHARGES,7,table,other,What is the charge for ECB monthly reporting to RBI?,"1,000"
+o26,01102026_FOREIGN_EXCHANGFE_TRANSACTION_RELATED_SERVICEW_CHARGES,10,table,other,"What concession is given when the monthly average balance exceeds Rs.500,000?",20%
+o27,01102026_FOREIGN_EXCHANGFE_TRANSACTION_RELATED_SERVICEW_CHARGES,,unanswerable,other,What is the annual locker rent for a small locker?,
