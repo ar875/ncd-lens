@@ -272,7 +272,8 @@ class NCDLens:
     def _pages(self, q, system, docs, k):
         """Yield (page, answer, status) for each page that gives an answer."""
         field = FIELD.get(system, "text")
-        for p in self.index[field].search(q, docs, k):
+        unread = []
+        for rank, p in enumerate(self.index[field].search(q, docs, k)):
             info = dict(issuer=p["issuer"], q=q)
             ask_text = lambda: self.patram.ask(P_TEXT.format(context=p[field][:20000], **info))
             if system in FIELD or system == "read_once":
@@ -284,41 +285,48 @@ class NCDLens:
                 a = self.patram.ask(P_IMAGE.format(**info), whole)
                 if not is_nf(a): yield p, a, "unchecked"
                 continue
-            # ncd_lens: first reading (text) and second look (image; zoomed strips for covers), then settle differences
+            # ncd_lens: a quick look at the image first (zoomed strips for covers). A full reading takes minutes, so it is made for
+            # pages where the look found something, and for the two best pages if no page did.
             check = lambda a, im: self.patram.ask(P_CHECK.format(a=a, **info), im, 5).strip().upper().startswith("YES")
-            first, second, seen = ask_text(), NF, whole
+            second, seen = NF, whole
             for im in ([self.image(p, z) for z in STRIPS] if p.get("kind") == "cover" else []) + [whole]:
                 second = self.patram.ask(P_IMAGE.format(**info), im)
                 if not is_nf(second): seen = im; break
-            f, s2, page_text = norm(first), norm(second), norm(p["text"])
-            if is_nf(first) and is_nf(second): continue
             if is_nf(second):
-                if f in page_text: yield p, first, "first reading only"
-            elif not is_nf(first) and (f in s2 or s2 in f): yield p, second, "both readings agree"
+                if rank < 2: unread.append(p)
+                continue
+            first = ask_text(); f, s2 = norm(first), norm(second)
+            if not is_nf(first) and (f in s2 or s2 in f): yield p, second, "both readings agree"
             elif check(second, seen): yield p, second, "confirmed on a third look"
             elif not is_nf(first) and check(first, whole): yield p, first, "confirmed on a third look"
             elif not is_nf(first): yield p, second, "readings disagree"
+        for p in unread:
+            first = self.patram.ask(P_TEXT.format(context=p[field][:20000], issuer=p["issuer"], q=q))
+            if not is_nf(first) and norm(first) in norm(p["text"]): yield p, first, "first reading only"
+
+    def plain(self, q): return q
 
     def _one(self, q, system, docs, k):
         field = FIELD.get(system, "text")
         out = {"answer": NF, "doc": None, "page": None, "status": "not found",
                "searched": [[p["doc"], p["page"]] for p in self.index[field].search(q, docs, k)]}
+        asked, q = q, self.plain(q)
         if tables.question(q) and not getattr(self, "no_tables", False):    # one cell of a coupon table: match its row and column in code
-            for p in self.index[field].search(q, docs, k):
+            for p in self.index[field].search(asked, docs, k):
                 a = tables.lookup(q, p[field])
                 if a: return dict(out, answer=a, doc=p["doc"], page=p["page"], status="matched in the table by code")
         weak = None
-        for p, a, status in self._pages(q, system, docs, k):
+        for p, a, status in self._pages(asked, system, docs, k):
             r = dict(out, answer=a, doc=p["doc"], page=p["page"], status=status)
             if status not in ("first reading only", "readings disagree"): return r
             weak = weak or r                                  # keep looking for a page where both readings support it
         return weak or out
 
     def answer(self, q, system="ncd_lens", k=4):
-        docs = self.mentioned(q)
+        docs, asked, q = self.mentioned(q), q, self.plain(q)
         wide = not docs and re.search(r"\b(which|compare|among|across|all)\b.*\b(issue|issues|issuer|issuers|company|companies|ncds?|prospectus(es)?)\b", q, re.I)
         if len(docs) < 2 and not wide:
-            r = self._one(q, system, docs, k)
+            r = self._one(asked, system, docs, k)
             return dict(r, sources=[[r["doc"], r["page"]]] if r["doc"] else [])
         docs = docs or list(self.issuer)
         sub = None if getattr(self, "old_split", False) else split_rule(q)

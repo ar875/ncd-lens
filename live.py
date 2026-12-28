@@ -4,7 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import pymupdf
 from PIL import Image
-import tables
+import headings, hindi, tables
 from collections import Counter
 from finder import INDIC, Pages, indic, terms
 from ncdlens import NCDLens, P_PAGE, STRIPS, NF, is_nf, norm
@@ -87,6 +87,7 @@ def ocr_many(pdf, pages, dpi=120):
         return [j.result() for j in jobs]
 
 class LiveLens(NCDLens):
+    meaning = None                                     # the multilingual page ranker, shared
     def __init__(self, pdfs, patram, general=False, names=None):
         """pdfs: {name: path}. general=True: any kind of document, no cover handling, neutral prompts."""
         self.reader = patram
@@ -128,15 +129,37 @@ class LiveLens(NCDLens):
             if key not in self.finders: self.finders[key] = make([self.texts[d][i] for d, i in where])
             return [(s, d, i) for s, (d, i) in zip(self.finders[key].scores(c), where)]
         if not INDIC.search(q): return rank("latin", Pages, terms(q))
-        english = self.reader.ask(P_ENGLISH.format(q=q), None, 120)
-        a = rank("latin", Pages, terms(english))
+        a = rank("latin", Pages, terms(self.plain(q)))
         b = rank("indic", lambda t: Pages(t, tok=indic), Counter(indic(q)))
-        top = [max(x[0] for x in r) or 1 for r in (a, b)]
-        return [(x[0] / top[0] + y[0] / top[1], x[1], x[2]) for x, y in zip(a, b)]
+        c = self.by_meaning(q, a)
+        order = Counter()                              # three rankings merged by position
+        for r in (a, b, c):
+            for pos, x in enumerate(sorted((x for x in r if x[0] > 0), key=lambda x: -x[0])[:200]): order[x[1:]] += 1 / (20 + pos)
+        return [(order[x[1:]], x[1], x[2]) for x in a]
+
+    def plain(self, q):
+        """The question as the rule-based steps should see it: English words, whatever language it was asked in."""
+        return hindi.english(q) if INDIC.search(q) else q
+
+    def by_meaning(self, q, pages):
+        try:
+            if LiveLens.meaning is None: LiveLens.meaning = hindi.Meaning()
+        except Exception as e:                         # no internet for the small model: fall back to Patram's translation
+            print("multilingual model not loaded:", str(e)[:100], flush=True); LiveLens.meaning = False
+        if LiveLens.meaning is False:
+            c = terms(self.reader.ask(P_ENGLISH.format(q=q), None, 120))
+            return [(x, d, i) for d in dict.fromkeys(p[1] for p in pages) for i, x in enumerate(Pages(self.texts[d]).scores(c))]
+        return [(x + 1, d, i) for d in dict.fromkeys(p[1] for p in pages) for i, x in enumerate(LiveLens.meaning.scores(q, d, self.texts[d]))]
 
     def search(self, q, docs=None, k=4):
         docs = list(docs or self.pages)
-        ranked = sorted(self.scores(q, docs), key=lambda x: -x[0])
+        asked, q = q, self.plain(q)                    # rules read English, the ranking reads the question as asked
+        text = lambda x: self.texts[x[1]][x[2]]
+        ranked = sorted(self.scores(asked, docs), key=lambda x: -x[0])
+        fits = sorted((x for x in ((headings.statement_score(q, text(y)), y) for y in ranked) if x[0] >= 2), key=lambda x: -x[0])[:3]
+        first = [y for _, y in fits]                   # accounts: the statement whose heading names the right year comes first
+        rest = [x for x in ranked if x not in first]
+        ranked = first + [x for x in rest if not headings.wrong_period(q, text(x))] + [x for x in rest if headings.wrong_period(q, text(x))]
         if tables.question(q) and not getattr(self, "no_tables", False):   # coupon questions: the table of all series comes first
             summary = [x for x in ranked if tables.is_summary(self.pages[x[1]][x[2]].get("find", self.pages[x[1]][x[2]]["pdf_text"]))][:2]
             ranked = summary + [x for x in ranked if x not in summary]

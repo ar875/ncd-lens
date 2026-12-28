@@ -1,0 +1,467 @@
+8.2s 1 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+8.2s 2 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+8.2s 3 0.00s - to python to disable frozen modules.
+8.2s 4 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+8.8s 5 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+8.8s 6 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+8.8s 7 0.00s - to python to disable frozen modules.
+8.8s 8 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+31.1s 9 [31mERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+31.1s 10 gradio-client 2.7.2 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.
+31.1s 11 gradio 6.30.0 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.
+31.1s 12 gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.
+31.1s 13 diffusers 0.42.0 requires huggingface-hub<3.0,>=1.32.0, but you have huggingface-hub 0.36.2 which is incompatible.[0m[31m
+31.5s 14 [0m/usr/bin/tesseract
+33.1s 15 Writing v2/headings.py
+33.1s 16 Writing v2/hindi.py
+33.1s 17 Writing v2/tables.py
+33.2s 18 Writing v2/ncdlens.py
+33.2s 19 Writing v2/finder.py
+33.2s 20 Writing v2/live.py
+33.2s 21 Writing v2/run_eval.py
+33.2s 22 Writing v2/FROZEN.txt
+33.4s 23 Writing v2/data/blind.csv
+34.1s 24 Code matches the locked version
+47.4s 25 All 3 PDFs found
+79.7s 26 WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+79.7s 27 I0000 00:00:1798426028.162422      23 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+80.0s 28 WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+80.0s 29 I0000 00:00:1798426028.162422      23 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+80.0s 30 
+80.0s 31 WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+80.0s 32 I0000 00:00:1798426028.162422      23 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+84.8s 33 Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+84.8s 34 
+84.8s 35 Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+86.8s 36 `torch_dtype` is deprecated! Use `dtype` instead!
+86.8s 37 
+86.8s 38 `torch_dtype` is deprecated! Use `dtype` instead!
+198.7s 39 The following generation flags are not valid and may be ignored: ['temperature']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+198.7s 40 
+198.7s 41 The following generation flags are not valid and may be ignored: ['temperature']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+203.2s 42 Self-test (both should say 9.15): {'image': '9.15', 'text': '9.15'}
+205.2s 43 klm_2026: 618 pages, 5 have no text (Tesseract is used to locate them)
+278.3s 44 kosamattam_2026: 954 pages, 101 have no text (Tesseract is used to locate them)
+425.1s 45 chemmanur_2026: 548 pages, 171 have no text (Tesseract is used to locate them)
+581.3s 46 Issuers: {'klm_2026': 'Klm Axiva Finvest Limited', 'kosamattam_2026': 'Kosamattam Finance Limited', 'chemmanur_2026': 'Chemmanur Credits And Investments Limited'}
+633.1s 47 Patram read klm_2026 page 412
+634.1s 48 [blind | version 2] 1/45 Who is the debenture trustee for the KLM Axiva Finvest issue?
+634.1s 49 RIGHT: Vistra ITCL (India) Ltd [both readings agree] [['klm_2026', 412]] 53s, 3 new calls | expected Vistra (10 min)
+939.1s 50 Patram read klm_2026 page 1
+943.2s 51 [blind | version 2] 2/45 What credit rating was given to the KLM Axiva Finvest NCDs?
+943.2s 52 RIGHT: ACUITE BBB- (Negative) [both readings agree] [['klm_2026', 1]] 309s, 5 new calls | expected BBB-|BBB minus (15 min)
+1025.1s 53 Patram read klm_2026 page 489
+1084.4s 54 Patram read klm_2026 page 43
+1085.3s 55 [blind | version 2] 3/45 Who is the legal advisor to the KLM Axiva Finvest issue?
+1085.3s 56 WRONG: A John Moris & Co [first reading only] [['klm_2026', 489]] 142s, 12 new calls | expected Crawford Bayley (18 min)
+1177.2s 57 Patram read klm_2026 page 134
+1178.3s 58 [blind | version 2] 4/45 How many branches did KLM Axiva Finvest have as on June 30, 2026?
+1178.3s 59 RIGHT: 551 [both readings agree] [['klm_2026', 134]] 93s, 4 new calls | expected 551 (19 min)
+1507.9s 60 Patram read kosamattam_2026 page 1
+1512.5s 61 [blind | version 2] 5/45 When does the Kosamattam Finance issue close?
+1512.5s 62 RIGHT: MONDAY, FEBRUARY 23, 2026 [both readings agree] [['kosamattam_2026', 1]] 334s, 9 new calls | expected February 23, 2026|February 23 2026|23 February 2026 (25 min)
+1528.0s 63 [blind | version 2] 6/45 Who is the registrar to the Kosamattam Finance issue?
+1528.0s 64 RIGHT: KFIN TECHNOLOGIES LIMITED [both readings agree] [['kosamattam_2026', 1]] 16s, 3 new calls | expected KFin (25 min)
+1563.3s 65 [blind | version 2] 7/45 Who is the statutory auditor of Kosamattam Finance, according to the cover page?
+1563.3s 66 RIGHT: M/s. Cheeran Varghese & Co, Chartered Accountants [confirmed on a third look] [['kosamattam_2026', 1]] 35s, 7 new calls | expected Cheeran Varghese (25 min)
+1645.3s 67 Patram read chemmanur_2026 page 276
+1646.9s 68 [blind | version 2] 8/45 Who is the debenture trustee for the Chemmanur Credits issue?
+1646.9s 69 RIGHT: MITCON Credentia Trusteeship Services Limited [both readings agree] [['chemmanur_2026', 276]] 84s, 4 new calls | expected Mitcon (27 min)
+1960.7s 70 Patram read chemmanur_2026 page 1
+1969.4s 71 [blind | version 2] 9/45 What is the base issue size of the Chemmanur Credits issue?
+1969.4s 72 RIGHT: ₹ 5,000 LAKH [confirmed on a third look] [['chemmanur_2026', 1]] 323s, 8 new calls | expected 5,000 lakh|50 crore (32 min)
+2077.3s 73 Patram read chemmanur_2026 page 284
+2163.2s 74 Patram read chemmanur_2026 page 132
+2164.3s 75 [blind | version 2] 10/45 How many employees did Chemmanur Credits have as on December 31, 2025?
+2164.3s 76 REFUSED: NOT FOUND [not found] [] 195s, 12 new calls | expected 1,270 (36 min)
+2258.2s 77 Patram read klm_2026 page 524
+2355.8s 78 Patram read klm_2026 page 525
+2443.1s 79 Patram read klm_2026 page 523
+2482.2s 80 [blind | version 2] 11/45 What is the coupon on the 5-year KLM Axiva Finvest NCD with monthly interest?
+2482.2s 81 REFUSED: NOT FOUND [not found] [] 318s, 13 new calls | expected 10.75 (41 min)
+2573.9s 82 Patram read klm_2026 page 455
+2659.0s 83 Patram read klm_2026 page 3
+2699.0s 84 [blind | version 2] 12/45 What is the effective yield for Series X of the KLM Axiva Finvest NCDs?
+2699.0s 85 REFUSED: NOT FOUND [not found] [] 217s, 12 new calls | expected 11.10 (44 min)
+2749.9s 86 Patram read klm_2026 page 374
+2799.4s 87 Patram read klm_2026 page 198
+2845.9s 88 Patram read klm_2026 page 195
+2919.8s 89 Patram read klm_2026 page 213
+2962.8s 90 [blind | version 2] 13/45 What is the redemption amount per NCD for Series II of the KLM Axiva Finvest NCDs?
+2962.8s 91 RIGHT: 1,135 [confirmed on a third look] [['klm_2026', 213]] 264s, 14 new calls | expected 1,135 (49 min)
+2964.3s 92 [blind | version 2] 14/45 What is the coupon on the 400-day KLM Axiva Finvest NCD?
+2964.3s 93 RIGHT: 9.50% [matched in the table by code] [['klm_2026', 374]] 2s, 0 new calls | expected 9.50 (49 min)
+3229.7s 94 Patram read kosamattam_2026 page 776
+3491.1s 95 Patram read kosamattam_2026 page 688
+3583.9s 96 Patram read kosamattam_2026 page 385
+3810.5s 97 Patram read kosamattam_2026 page 867
+3855.1s 98 [blind | version 2] 15/45 What is the coupon on the 42-month Kosamattam Finance NCD?
+3855.1s 99 REFUSED: NOT FOUND [not found] [] 891s, 14 new calls | expected 9.75 (64 min)
+3923.9s 100 Patram read kosamattam_2026 page 408
+3923.9s 101 [blind | version 2] 16/45 What is the effective yield for Series VI of the Kosamattam Finance NCDs?
+3923.9s 102 RIGHT: 10.22 [matched in the table by code] [['kosamattam_2026', 408]] 69s, 1 new calls | expected 10.22 (65 min)
+3991.8s 103 Patram read kosamattam_2026 page 591
+3991.8s 104 [blind | version 2] 17/45 What is the redemption amount per NCD for Series IV of the Kosamattam Finance NCDs?
+3991.8s 105 RIGHT: 1,304 [matched in the table by code] [['kosamattam_2026', 408]] 68s, 1 new calls | expected 1,304 (66 min)
+4060.7s 106 Patram read chemmanur_2026 page 185
+4060.7s 107 [blind | version 2] 18/45 What is the coupon on the 61-month Chemmanur Credits NCD?
+4060.7s 108 RIGHT: 12.00% [matched in the table by code] [['chemmanur_2026', 185]] 69s, 1 new calls | expected 12.00 (67 min)
+4062.1s 109 [blind | version 2] 19/45 What is the effective yield for Series II of the Chemmanur Credits NCDs?
+4062.1s 110 RIGHT: 11.35% [matched in the table by code] [['chemmanur_2026', 185]] 1s, 0 new calls | expected 11.35 (67 min)
+4063.5s 111 [blind | version 2] 20/45 What is the maturity amount per NCD for Series V of the Chemmanur Credits NCDs?
+4063.5s 112 RIGHT: ₹ 1,101.81 [matched in the table by code] [['chemmanur_2026', 185]] 1s, 0 new calls | expected 1,101.81 (67 min)
+4152.7s 113 Patram read klm_2026 page 568
+4154.1s 114 [blind | version 2] 21/45 What were the total assets of KLM Axiva Finvest as at March 31, 2026, in rupees lakh?
+4154.1s 115 RIGHT: 1,86,740.61 [both readings agree] [['klm_2026', 568]] 91s, 3 new calls | expected 1,86,740.61 (69 min)
+4228.1s 116 Patram read klm_2026 page 569
+4229.1s 117 [blind | version 2] 22/45 What was the profit for the year ended March 31, 2026 of KLM Axiva Finvest, in rupees lakh?
+4229.1s 118 RIGHT: 886.08 [both readings agree] [['klm_2026', 569]] 75s, 3 new calls | expected 886.08 (70 min)
+4303.2s 119 Patram read klm_2026 page 501
+4308.5s 120 [blind | version 2] 23/45 What were the finance costs of KLM Axiva Finvest for the year ended March 31, 2025, in rupees lakh?
+4308.5s 121 RIGHT: 17,453.40 [confirmed on a third look] [['klm_2026', 501]] 79s, 4 new calls | expected 17,453.40 (71 min)
+4415.0s 122 Patram read kosamattam_2026 page 659
+4416.6s 123 [blind | version 2] 24/45 What were the total assets of Kosamattam Finance as at March 31, 2023, in rupees lakh?
+4416.6s 124 RIGHT: 5,44,434.13 [both readings agree] [['kosamattam_2026', 659]] 108s, 3 new calls | expected 5,44,434.13 (73 min)
+4540.6s 125 Patram read kosamattam_2026 page 120
+4542.0s 126 [blind | version 2] 25/45 What was the profit for the year ended March 31, 2025 of Kosamattam Finance, in rupees lakh?
+4542.0s 127 RIGHT: 12,706.00 [both readings agree] [['kosamattam_2026', 120]] 125s, 9 new calls | expected 12,706.00 (75 min)
+4640.9s 128 Patram read kosamattam_2026 page 747
+4642.3s 129 [blind | version 2] 26/45 What were the employee benefits expenses of Kosamattam Finance for the year ended March 31, 2024, in rupees lakh?
+4642.3s 130 RIGHT: 10,895.85 [both readings agree] [['kosamattam_2026', 747]] 100s, 3 new calls | expected 10,895.85 (77 min)
+4746.6s 131 Patram read kosamattam_2026 page 837
+4748.2s 132 [blind | version 2] 27/45 What were the debt securities of Kosamattam Finance in its balance sheet as at March 31, 2025, in rupees lakh?
+4748.2s 133 RIGHT: 2,45,230.54 [both readings agree] [['kosamattam_2026', 837]] 106s, 3 new calls | expected 2,45,230.54 (79 min)
+4838.7s 134 Patram read chemmanur_2026 page 410
+4840.0s 135 [blind | version 2] 28/45 What were the total assets of Chemmanur Credits as at March 31, 2024, in rupees lakh?
+4840.0s 136 RIGHT: 63,504.48 [both readings agree] [['chemmanur_2026', 410]] 92s, 3 new calls | expected 63,504.48 (80 min)
+4934.7s 137 Patram read chemmanur_2026 page 411
+4936.0s 138 [blind | version 2] 29/45 What were the finance costs of Chemmanur Credits for the year ended March 31, 2024, in rupees lakh?
+4936.0s 139 RIGHT: 4,857.20 [both readings agree] [['chemmanur_2026', 411]] 96s, 3 new calls | expected 4,857.20 (82 min)
+5060.0s 140 Patram read chemmanur_2026 page 478
+5129.4s 141 Patram read chemmanur_2026 page 434
+5130.4s 142 [blind | version 2] 30/45 What was the total income of Chemmanur Credits for the year ended March 31, 2022, in rupees lakh?
+5130.4s 143 RIGHT: 7,349.16 [first reading only] [['chemmanur_2026', 478]] 194s, 12 new calls | expected 7,349.16 (85 min)
+5222.8s 144 Patram read chemmanur_2026 page 443
+5228.4s 145 [blind | version 2] 31/45 What were the subordinated liabilities of Chemmanur Credits as at March 31, 2023, in rupees lakh?
+5228.4s 146 WRONG: 17,713.95 [confirmed on a third look] [['chemmanur_2026', 443]] 98s, 5 new calls | expected 17,589.30 (87 min)
+5236.0s 147 [blind | version 2] 32/45 What were the finance costs of Chemmanur Credits for the quarter ended December 31, 2025, in rupees lakh?
+5236.0s 148 RIGHT: 1,969.92 [both readings agree] [['chemmanur_2026', 284]] 8s, 2 new calls | expected 1,969.92 (87 min)
+5277.6s 149 Patram read klm_2026 page 385
+5280.0s 150 [blind | version 2] 33/45 Which pays the higher coupon on its 24-month NCD with monthly interest, KLM Axiva Finvest or Kosamattam Finance?
+5280.0s 151 RIGHT: Klm Axiva Finvest Limited [compared in code] [['klm_2026', 374], ['kosamattam_2026', 591]] 44s, 1 new calls | expected KLM!!Kosamattam (87 min)
+5325.9s 152 [blind | version 2] 34/45 Which opened first, the Kosamattam Finance issue or the Chemmanur Credits issue?
+5325.9s 153 RIGHT: Kosamattam Finance Limited [compared in code] [['kosamattam_2026', 1], ['chemmanur_2026', 1]] 46s, 9 new calls | expected Kosamattam!!Chemmanur (88 min)
+5328.9s 154 [blind | version 2] 35/45 Which pays the higher coupon on its 36-month NCD with monthly interest, KLM Axiva Finvest or Chemmanur Credits?
+5328.9s 155 RIGHT: Chemmanur Credits And Investments Limited [compared in code] [['klm_2026', 374], ['chemmanur_2026', 185]] 3s, 0 new calls | expected Chemmanur!!KLM (88 min)
+5379.4s 156 [blind | version 2] 36/45 KLM Axiva Finvest का इश्यू किस तारीख को खुलता है?
+5379.4s 157 RIGHT: MONDAY, AUGUST 17, 2026 [both readings agree] [['klm_2026', 1]] 51s, 5 new calls | expected August 17, 2026|August 17 2026|17 August 2026 (89 min)
+5440.4s 158 [blind | version 2] 37/45 Kosamattam Finance के NCD इश्यू का डिबेंचर ट्रस्टी कौन है?
+5440.4s 159 RIGHT: VISTRA ITCL (INDIA) LIMITED [both readings agree] [['kosamattam_2026', 1]] 61s, 7 new calls | expected Vistra (90 min)
+5442.7s 160 [blind | version 2] 38/45 Kosamattam Finance के 60 महीने वाले NCD पर कूपन दर कितनी है?
+5442.7s 161 RIGHT: 10.00 [matched in the table by code] [['kosamattam_2026', 591]] 2s, 0 new calls | expected 10.00 (90 min)
+5585.5s 162 Patram read chemmanur_2026 page 100
+5657.7s 163 Patram read chemmanur_2026 page 55
+5659.0s 164 [blind | version 2] 39/45 Chemmanur Credits इश्यू का लीड मैनेजर कौन है?
+5659.0s 165 RIGHT: Vivro Financial Services Private Limited [first reading only] [['chemmanur_2026', 55]] 216s, 11 new calls | expected Vivro (94 min)
+5768.8s 166 Patram read chemmanur_2026 page 449
+5769.8s 167 [blind | version 2] 40/45 31 मार्च 2023 को समाप्त वर्ष के लिए Chemmanur Credits का शुद्ध लाभ कितना था?
+5769.8s 168 RIGHT: 80.18 [both readings agree] [['chemmanur_2026', 449]] 111s, 10 new calls | expected 80.18 (96 min)
+5875.3s 169 Patram read kosamattam_2026 page 746
+5876.9s 170 [blind | version 2] 41/45 31 मार्च 2024 को Kosamattam Finance की कुल संपत्ति कितनी थी?
+5876.9s 171 RIGHT: 5,98,578.48 [both readings agree] [['kosamattam_2026', 746]] 107s, 3 new calls | expected 5,98,578.48 (97 min)
+5971.6s 172 Patram read klm_2026 page 570
+6010.8s 173 [blind | version 2] 42/45 What is the coupon on the 84-month KLM Axiva Finvest NCD?
+6010.8s 174 RIGHT: NOT FOUND [not found] [] 134s, 11 new calls | expected NOT FOUND (100 min)
+6126.1s 175 Patram read kosamattam_2026 page 940
+6127.1s 176 [blind | version 2] 43/45 What rating did CARE give the Kosamattam Finance NCDs offered in this issue?
+6127.1s 177 RIGHT: NOT FOUND [not found] [] 116s, 10 new calls | expected NOT FOUND (102 min)
+6218.1s 178 Patram read chemmanur_2026 page 261
+6314.8s 179 Patram read chemmanur_2026 page 259
+6405.7s 180 Patram read chemmanur_2026 page 257
+6445.0s 181 [blind | version 2] 44/45 What is the coupon on the 48-month Chemmanur Credits NCD?
+6445.0s 182 RIGHT: NOT FOUND [not found] [] 318s, 13 new calls | expected NOT FOUND (107 min)
+6630.2s 183 Patram read chemmanur_2026 page 303
+6735.0s 184 Patram read chemmanur_2026 page 304
+6736.2s 185 [blind | version 2] 45/45 Who is the debenture trustee for the Shriram Finance NCD issue?
+6736.2s 186 RIGHT: NOT FOUND [not found] [] 291s, 8 new calls | expected NOT FOUND (112 min)
+6736.2s 187 
+6736.2s 188 === blind | version 2: right 39/45, wrong 2, refused 4, errors 0 | NOT FOUND answers that needed new work took [116, 134, 195, 217, 291, 318, 318, 891] s
+6736.2s 189 
+6738.6s 190 [blind | pdf text + tesseract] 1/45 Who is the debenture trustee for the KLM Axiva Finvest issue?
+6738.6s 191 RIGHT: Vistra ITCL (India) Ltd [unchecked] [['klm_2026', 412]] 2s, 1 new calls | expected Vistra (112 min)
+6743.2s 192 [blind | pdf text + tesseract] 2/45 What credit rating was given to the KLM Axiva Finvest NCDs?
+6743.2s 193 RIGHT: ACUITE BBB- (Negative) [unchecked] [['klm_2026', 1]] 5s, 1 new calls | expected BBB-|BBB minus (112 min)
+6745.3s 194 [blind | pdf text + tesseract] 3/45 Who is the legal advisor to the KLM Axiva Finvest issue?
+6745.3s 195 WRONG: A John Moris & Co [unchecked] [['klm_2026', 489]] 2s, 1 new calls | expected Crawford Bayley (112 min)
+6748.3s 196 [blind | pdf text + tesseract] 4/45 How many branches did KLM Axiva Finvest have as on June 30, 2026?
+6748.3s 197 RIGHT: 551 [unchecked] [['klm_2026', 134]] 3s, 2 new calls | expected 551 (112 min)
+6750.9s 198 [blind | pdf text + tesseract] 5/45 When does the Kosamattam Finance issue close?
+6750.9s 199 WRONG: August 19, 2025 [unchecked] [['kosamattam_2026', 530]] 3s, 1 new calls | expected February 23, 2026|February 23 2026|23 February 2026 (112 min)
+6755.9s 200 [blind | pdf text + tesseract] 6/45 Who is the registrar to the Kosamattam Finance issue?
+6755.9s 201 WRONG: Vivro Financial Services Private Limited [unchecked] [['kosamattam_2026', 1]] 5s, 1 new calls | expected KFin (112 min)
+6762.5s 202 [blind | pdf text + tesseract] 7/45 Who is the statutory auditor of Kosamattam Finance, according to the cover page?
+6762.5s 203 WRONG: E E RAN Cheerans [unchecked] [['kosamattam_2026', 937]] 7s, 1 new calls | expected Cheeran Varghese (112 min)
+6765.2s 204 [blind | pdf text + tesseract] 8/45 Who is the debenture trustee for the Chemmanur Credits issue?
+6765.2s 205 RIGHT: MITCON CREDENTIA TRUSTEESHIP SERVICES LIMITED [unchecked] [['chemmanur_2026', 154]] 3s, 1 new calls | expected Mitcon (112 min)
+6771.2s 206 [blind | pdf text + tesseract] 9/45 What is the base issue size of the Chemmanur Credits issue?
+6771.2s 207 RIGHT: ₹ 5,000 LAKH [unchecked] [['chemmanur_2026', 1]] 6s, 3 new calls | expected 5,000 lakh|50 crore (112 min)
+6781.6s 208 [blind | pdf text + tesseract] 10/45 How many employees did Chemmanur Credits have as on December 31, 2025?
+6781.6s 209 REFUSED: NOT FOUND [not found] [] 10s, 5 new calls | expected 1,270 (112 min)
+6791.6s 210 [blind | pdf text + tesseract] 11/45 What is the coupon on the 5-year KLM Axiva Finvest NCD with monthly interest?
+6791.6s 211 REFUSED: NOT FOUND [not found] [] 10s, 5 new calls | expected 10.75 (113 min)
+6801.4s 212 [blind | pdf text + tesseract] 12/45 What is the effective yield for Series X of the KLM Axiva Finvest NCDs?
+6801.4s 213 REFUSED: NOT FOUND [not found] [] 10s, 5 new calls | expected 11.10 (113 min)
+6810.2s 214 [blind | pdf text + tesseract] 13/45 What is the redemption amount per NCD for Series II of the KLM Axiva Finvest NCDs?
+6810.2s 215 RIGHT: 1,135 [unchecked] [['klm_2026', 213]] 9s, 5 new calls | expected 1,135 (113 min)
+6813.5s 216 [blind | pdf text + tesseract] 14/45 What is the coupon on the 400-day KLM Axiva Finvest NCD?
+6813.5s 217 RIGHT: 9.50% [unchecked] [['klm_2026', 374]] 3s, 1 new calls | expected 9.50 (113 min)
+6825.1s 218 [blind | pdf text + tesseract] 15/45 What is the coupon on the 42-month Kosamattam Finance NCD?
+6825.1s 219 WRONG: 10.67% [unchecked] [['kosamattam_2026', 776]] 12s, 1 new calls | expected 9.75 (113 min)
+6829.4s 220 [blind | pdf text + tesseract] 16/45 What is the effective yield for Series VI of the Kosamattam Finance NCDs?
+6829.4s 221 RIGHT: 10.22 [unchecked] [['kosamattam_2026', 408]] 4s, 1 new calls | expected 10.22 (113 min)
+6834.7s 222 [blind | pdf text + tesseract] 17/45 What is the redemption amount per NCD for Series IV of the Kosamattam Finance NCDs?
+6834.7s 223 WRONG: 1,500 [unchecked] [['kosamattam_2026', 408]] 5s, 2 new calls | expected 1,304 (113 min)
+6837.5s 224 [blind | pdf text + tesseract] 18/45 What is the coupon on the 61-month Chemmanur Credits NCD?
+6837.5s 225 WRONG: NA [unchecked] [['chemmanur_2026', 185]] 3s, 1 new calls | expected 12.00 (113 min)
+6840.6s 226 [blind | pdf text + tesseract] 19/45 What is the effective yield for Series II of the Chemmanur Credits NCDs?
+6840.6s 227 RIGHT: 11.35% [unchecked] [['chemmanur_2026', 185]] 3s, 1 new calls | expected 11.35 (113 min)
+6844.1s 228 [blind | pdf text + tesseract] 20/45 What is the maturity amount per NCD for Series V of the Chemmanur Credits NCDs?
+6844.1s 229 RIGHT: ₹ 1,101.81 [unchecked] [['chemmanur_2026', 185]] 3s, 1 new calls | expected 1,101.81 (114 min)
+6853.1s 230 [blind | pdf text + tesseract] 21/45 What were the total assets of KLM Axiva Finvest as at March 31, 2026, in rupees lakh?
+6853.1s 231 REFUSED: NOT FOUND [not found] [] 9s, 5 new calls | expected 1,86,740.61 (114 min)
+6861.7s 232 [blind | pdf text + tesseract] 22/45 What was the profit for the year ended March 31, 2026 of KLM Axiva Finvest, in rupees lakh?
+6861.7s 233 REFUSED: NOT FOUND [not found] [] 9s, 5 new calls | expected 886.08 (114 min)
+6870.7s 234 [blind | pdf text + tesseract] 23/45 What were the finance costs of KLM Axiva Finvest for the year ended March 31, 2025, in rupees lakh?
+6870.7s 235 REFUSED: NOT FOUND [not found] [] 9s, 5 new calls | expected 17,453.40 (114 min)
+6874.8s 236 [blind | pdf text + tesseract] 24/45 What were the total assets of Kosamattam Finance as at March 31, 2023, in rupees lakh?
+6874.8s 237 RIGHT: 5,44,434.13 [unchecked] [['kosamattam_2026', 659]] 4s, 1 new calls | expected 5,44,434.13 (114 min)
+6878.6s 238 [blind | pdf text + tesseract] 25/45 What was the profit for the year ended March 31, 2025 of Kosamattam Finance, in rupees lakh?
+6878.6s 239 WRONG: 16,975.11 [unchecked] [['kosamattam_2026', 878]] 4s, 1 new calls | expected 12,706.00 (114 min)
+6885.9s 240 [blind | pdf text + tesseract] 26/45 What were the employee benefits expenses of Kosamattam Finance for the year ended March 31, 2024, in rupees lakh?
+6885.9s 241 RIGHT: 10,895.85 [unchecked] [['kosamattam_2026', 747]] 7s, 1 new calls | expected 10,895.85 (114 min)
+6890.9s 242 [blind | pdf text + tesseract] 27/45 What were the debt securities of Kosamattam Finance in its balance sheet as at March 31, 2025, in rupees lakh?
+6890.9s 243 WRONG: 3,01,768.78 [unchecked] [['kosamattam_2026', 121]] 5s, 2 new calls | expected 2,45,230.54 (114 min)
+6896.8s 244 [blind | pdf text + tesseract] 28/45 What were the total assets of Chemmanur Credits as at March 31, 2024, in rupees lakh?
+6896.8s 245 RIGHT: 63,504.48 [unchecked] [['chemmanur_2026', 410]] 6s, 1 new calls | expected 63,504.48 (114 min)
+6902.8s 246 [blind | pdf text + tesseract] 29/45 What were the finance costs of Chemmanur Credits for the year ended March 31, 2024, in rupees lakh?
+6902.8s 247 RIGHT: 4,857.20 [unchecked] [['chemmanur_2026', 411]] 6s, 1 new calls | expected 4,857.20 (114 min)
+6908.3s 248 [blind | pdf text + tesseract] 30/45 What was the total income of Chemmanur Credits for the year ended March 31, 2022, in rupees lakh?
+6908.3s 249 WRONG: 7249.16 [unchecked] [['chemmanur_2026', 478]] 6s, 1 new calls | expected 7,349.16 (115 min)
+6913.0s 250 [blind | pdf text + tesseract] 31/45 What were the subordinated liabilities of Chemmanur Credits as at March 31, 2023, in rupees lakh?
+6913.0s 251 WRONG: 2,502.67 [unchecked] [['chemmanur_2026', 448]] 5s, 1 new calls | expected 17,589.30 (115 min)
+6915.5s 252 [blind | pdf text + tesseract] 32/45 What were the finance costs of Chemmanur Credits for the quarter ended December 31, 2025, in rupees lakh?
+6915.5s 253 RIGHT: 1,969.92 [unchecked] [['chemmanur_2026', 284]] 3s, 1 new calls | expected 1,969.92 (115 min)
+6928.7s 254 [blind | pdf text + tesseract] 33/45 Which pays the higher coupon on its 24-month NCD with monthly interest, KLM Axiva Finvest or Kosamattam Finance?
+6928.7s 255 REFUSED: NOT FOUND [compared in code] [['kosamattam_2026', 591]] 13s, 6 new calls | expected KLM!!Kosamattam (115 min)
+6938.9s 256 [blind | pdf text + tesseract] 34/45 Which opened first, the Kosamattam Finance issue or the Chemmanur Credits issue?
+6938.9s 257 RIGHT: Kosamattam Finance Limited [compared in code] [['kosamattam_2026', 1], ['chemmanur_2026', 1]] 10s, 2 new calls | expected Kosamattam!!Chemmanur (115 min)
+6951.2s 258 [blind | pdf text + tesseract] 35/45 Which pays the higher coupon on its 36-month NCD with monthly interest, KLM Axiva Finvest or Chemmanur Credits?
+6951.2s 259 RIGHT: Chemmanur Credits And Investments Limited [compared in code] [['klm_2026', 374], ['chemmanur_2026', 185]] 12s, 5 new calls | expected Chemmanur!!KLM (115 min)
+6956.3s 260 [blind | pdf text + tesseract] 36/45 KLM Axiva Finvest का इश्यू किस तारीख को खुलता है?
+6956.3s 261 RIGHT: MONDAY, AUGUST 17, 2026 [unchecked] [['klm_2026', 1]] 5s, 1 new calls | expected August 17, 2026|August 17 2026|17 August 2026 (115 min)
+6959.6s 262 [blind | pdf text + tesseract] 37/45 Kosamattam Finance के NCD इश्यू का डिबेंचर ट्रस्टी कौन है?
+6959.6s 263 RIGHT: VISTRA ITCL (INDIA) LIMITED [unchecked] [['kosamattam_2026', 43]] 3s, 1 new calls | expected Vistra (115 min)
+6969.0s 264 [blind | pdf text + tesseract] 38/45 Kosamattam Finance के 60 महीने वाले NCD पर कूपन दर कितनी है?
+6969.0s 265 RIGHT: 10.00 [unchecked] [['kosamattam_2026', 591]] 9s, 1 new calls | expected 10.00 (116 min)
+6972.4s 266 [blind | pdf text + tesseract] 39/45 Chemmanur Credits इश्यू का लीड मैनेजर कौन है?
+6972.4s 267 RIGHT: Vivro Financial Services Private Limited [unchecked] [['chemmanur_2026', 55]] 3s, 2 new calls | expected Vivro (116 min)
+6986.0s 268 [blind | pdf text + tesseract] 40/45 31 मार्च 2023 को समाप्त वर्ष के लिए Chemmanur Credits का शुद्ध लाभ कितना था?
+6986.0s 269 RIGHT: 80.18 [unchecked] [['chemmanur_2026', 449]] 14s, 5 new calls | expected 80.18 (116 min)
+6993.6s 270 [blind | pdf text + tesseract] 41/45 31 मार्च 2024 को Kosamattam Finance की कुल संपत्ति कितनी थी?
+6993.6s 271 RIGHT: 5,98,578.48 [unchecked] [['kosamattam_2026', 746]] 8s, 1 new calls | expected 5,98,578.48 (116 min)
+7002.5s 272 [blind | pdf text + tesseract] 42/45 What is the coupon on the 84-month KLM Axiva Finvest NCD?
+7002.5s 273 RIGHT: NOT FOUND [not found] [] 9s, 5 new calls | expected NOT FOUND (116 min)
+7010.4s 274 [blind | pdf text + tesseract] 43/45 What rating did CARE give the Kosamattam Finance NCDs offered in this issue?
+7010.4s 275 RIGHT: NOT FOUND [not found] [] 8s, 4 new calls | expected NOT FOUND (116 min)
+7019.6s 276 [blind | pdf text + tesseract] 44/45 What is the coupon on the 48-month Chemmanur Credits NCD?
+7019.6s 277 RIGHT: NOT FOUND [not found] [] 9s, 5 new calls | expected NOT FOUND (116 min)
+7029.1s 278 [blind | pdf text + tesseract] 45/45 Who is the debenture trustee for the Shriram Finance NCD issue?
+7029.1s 279 RIGHT: NOT FOUND [not found] [] 10s, 4 new calls | expected NOT FOUND (117 min)
+7029.1s 280 
+7029.1s 281 === blind | pdf text + tesseract: right 27/45, wrong 11, refused 7, errors 0 | NOT FOUND answers that needed new work took [8, 9, 9, 9, 9, 9, 10, 10, 10, 10, 13] s
+7029.1s 282 
+7030.7s 283 klm_2026: 618 pages, 5 have no text (Tesseract is used to locate them)
+7033.8s 284 kosamattam_2026: 954 pages, 101 have no text (Tesseract is used to locate them)
+7035.6s 285 chemmanur_2026: 548 pages, 171 have no text (Tesseract is used to locate them)
+7036.2s 286 Patram read klm_2026 page 412
+7036.3s 287 [blind | submitted] 1/45 Who is the debenture trustee for the KLM Axiva Finvest issue?
+7036.3s 288 RIGHT: Vistra ITCL (India) Ltd [both readings agree] [['klm_2026', 412]] 0s, 0 new calls | expected Vistra (117 min)
+7036.7s 289 Patram read klm_2026 page 1
+7036.9s 290 [blind | submitted] 2/45 What credit rating was given to the KLM Axiva Finvest NCDs?
+7036.9s 291 RIGHT: ACUITE BBB- (Negative) [both readings agree] [['klm_2026', 1]] 1s, 0 new calls | expected BBB-|BBB minus (117 min)
+7036.9s 292 Patram read klm_2026 page 489
+7037.1s 293 Patram read klm_2026 page 43
+7041.2s 294 Patram read klm_2026 page 525
+7042.5s 295 Patram read klm_2026 page 134
+7043.6s 296 [blind | submitted] 3/45 Who is the legal advisor to the KLM Axiva Finvest issue?
+7043.6s 297 WRONG: A John Moris & Co [first reading only] [['klm_2026', 489]] 7s, 3 new calls | expected Crawford Bayley (117 min)
+7044.5s 298 [blind | submitted] 4/45 How many branches did KLM Axiva Finvest have as on June 30, 2026?
+7044.5s 299 RIGHT: 551 [both readings agree] [['klm_2026', 134]] 1s, 1 new calls | expected 551 (117 min)
+7090.4s 300 Patram read kosamattam_2026 page 530
+7143.7s 301 Patram read kosamattam_2026 page 520
+7145.4s 302 Patram read kosamattam_2026 page 1
+7146.0s 303 [blind | submitted] 5/45 When does the Kosamattam Finance issue close?
+7146.0s 304 RIGHT: MONDAY, FEBRUARY 23, 2026 [both readings agree] [['kosamattam_2026', 1]] 102s, 4 new calls | expected February 23, 2026|February 23 2026|23 February 2026 (119 min)
+7146.8s 305 [blind | submitted] 6/45 Who is the registrar to the Kosamattam Finance issue?
+7146.8s 306 RIGHT: KFIN TECHNOLOGIES LIMITED [both readings agree] [['kosamattam_2026', 1]] 1s, 0 new calls | expected KFin (119 min)
+7183.7s 307 Patram read kosamattam_2026 page 937
+7243.5s 308 Patram read kosamattam_2026 page 927
+7245.6s 309 [blind | submitted] 7/45 Who is the statutory auditor of Kosamattam Finance, according to the cover page?
+7245.6s 310 RIGHT: M/s. Cheeran Varghese & Co, Chartered Accountants [confirmed on a third look] [['kosamattam_2026', 1]] 99s, 4 new calls | expected Cheeran Varghese (120 min)
+7313.3s 311 Patram read chemmanur_2026 page 154
+7315.1s 312 Patram read chemmanur_2026 page 276
+7315.1s 313 [blind | submitted] 8/45 Who is the debenture trustee for the Chemmanur Credits issue?
+7315.1s 314 RIGHT: MITCON Credentia Trusteeship Services Limited [both readings agree] [['chemmanur_2026', 276]] 70s, 2 new calls | expected Mitcon (121 min)
+7387.2s 315 Patram read chemmanur_2026 page 158
+7443.9s 316 Patram read chemmanur_2026 page 159
+7445.1s 317 Patram read chemmanur_2026 page 1
+7445.4s 318 [blind | submitted] 9/45 What is the base issue size of the Chemmanur Credits issue?
+7445.4s 319 RIGHT: ₹ 5,000 LAKH [confirmed on a third look] [['chemmanur_2026', 1]] 130s, 4 new calls | expected 5,000 lakh|50 crore (124 min)
+7445.6s 320 Patram read chemmanur_2026 page 284
+7445.7s 321 Patram read chemmanur_2026 page 132
+7549.5s 322 Patram read chemmanur_2026 page 49
+7631.2s 323 Patram read chemmanur_2026 page 131
+7632.4s 324 [blind | submitted] 10/45 How many employees did Chemmanur Credits have as on December 31, 2025?
+7632.4s 325 REFUSED: NOT FOUND [not found] [] 187s, 5 new calls | expected 1,270 (127 min)
+7632.7s 326 Patram read klm_2026 page 524
+7632.8s 327 Patram read klm_2026 page 523
+7639.4s 328 [blind | submitted] 11/45 What is the coupon on the 5-year KLM Axiva Finvest NCD with monthly interest?
+7639.4s 329 REFUSED: NOT FOUND [not found] [] 7s, 3 new calls | expected 10.75 (127 min)
+7639.9s 330 Patram read klm_2026 page 455
+7640.0s 331 Patram read klm_2026 page 3
+7646.1s 332 [blind | submitted] 12/45 What is the effective yield for Series X of the KLM Axiva Finvest NCDs?
+7646.1s 333 REFUSED: NOT FOUND [not found] [] 7s, 3 new calls | expected 11.10 (127 min)
+7646.5s 334 Patram read klm_2026 page 374
+7646.6s 335 Patram read klm_2026 page 198
+7646.6s 336 Patram read klm_2026 page 195
+7646.7s 337 Patram read klm_2026 page 213
+7653.2s 338 [blind | submitted] 13/45 What is the redemption amount per NCD for Series II of the KLM Axiva Finvest NCDs?
+7653.2s 339 RIGHT: 1,135 [confirmed on a third look] [['klm_2026', 213]] 7s, 4 new calls | expected 1,135 (127 min)
+7653.5s 340 [blind | submitted] 14/45 What is the coupon on the 400-day KLM Axiva Finvest NCD?
+7653.5s 341 RIGHT: 9.50% [matched in the table by code] [['klm_2026', 374]] 0s, 0 new calls | expected 9.50 (127 min)
+7654.1s 342 Patram read kosamattam_2026 page 776
+7654.3s 343 Patram read kosamattam_2026 page 688
+7654.4s 344 Patram read kosamattam_2026 page 385
+7654.5s 345 Patram read kosamattam_2026 page 867
+7663.5s 346 [blind | submitted] 15/45 What is the coupon on the 42-month Kosamattam Finance NCD?
+7663.5s 347 REFUSED: NOT FOUND [not found] [] 10s, 3 new calls | expected 9.75 (127 min)
+7664.1s 348 Patram read kosamattam_2026 page 408
+7664.1s 349 [blind | submitted] 16/45 What is the effective yield for Series VI of the Kosamattam Finance NCDs?
+7664.1s 350 RIGHT: 10.22 [matched in the table by code] [['kosamattam_2026', 408]] 1s, 0 new calls | expected 10.22 (127 min)
+7664.7s 351 Patram read kosamattam_2026 page 591
+7664.7s 352 [blind | submitted] 17/45 What is the redemption amount per NCD for Series IV of the Kosamattam Finance NCDs?
+7664.7s 353 RIGHT: 1,304 [matched in the table by code] [['kosamattam_2026', 408]] 1s, 0 new calls | expected 1,304 (127 min)
+7665.0s 354 Patram read chemmanur_2026 page 185
+7665.1s 355 [blind | submitted] 18/45 What is the coupon on the 61-month Chemmanur Credits NCD?
+7665.1s 356 RIGHT: 12.00% [matched in the table by code] [['chemmanur_2026', 185]] 0s, 0 new calls | expected 12.00 (127 min)
+7665.4s 357 [blind | submitted] 19/45 What is the effective yield for Series II of the Chemmanur Credits NCDs?
+7665.4s 358 RIGHT: 11.35% [matched in the table by code] [['chemmanur_2026', 185]] 0s, 0 new calls | expected 11.35 (127 min)
+7665.6s 359 [blind | submitted] 20/45 What is the maturity amount per NCD for Series V of the Chemmanur Credits NCDs?
+7665.6s 360 RIGHT: ₹ 1,101.81 [matched in the table by code] [['chemmanur_2026', 185]] 0s, 0 new calls | expected 1,101.81 (127 min)
+7671.7s 361 Patram read klm_2026 page 570
+7790.9s 362 Patram read klm_2026 page 500
+7854.0s 363 Patram read klm_2026 page 439
+7859.3s 364 [blind | submitted] 21/45 What were the total assets of KLM Axiva Finvest as at March 31, 2026, in rupees lakh?
+7859.3s 365 REFUSED: NOT FOUND [not found] [] 194s, 15 new calls | expected 1,86,740.61 (130 min)
+7897.1s 366 Patram read klm_2026 page 501
+7908.5s 367 [blind | submitted] 22/45 What was the profit for the year ended March 31, 2026 of KLM Axiva Finvest, in rupees lakh?
+7908.5s 368 WRONG: 913.09 [first reading only] [['klm_2026', 570]] 49s, 14 new calls | expected 886.08 (131 min)
+7920.6s 369 [blind | submitted] 23/45 What were the finance costs of KLM Axiva Finvest for the year ended March 31, 2025, in rupees lakh?
+7920.6s 370 RIGHT: 17,453.40 [both readings agree] [['klm_2026', 570]] 12s, 4 new calls | expected 17,453.40 (131 min)
+8006.9s 371 Patram read kosamattam_2026 page 780
+8078.5s 372 Patram read kosamattam_2026 page 132
+8106.8s 373 Patram read kosamattam_2026 page 120
+8113.2s 374 [blind | submitted] 24/45 What were the total assets of Kosamattam Finance as at March 31, 2023, in rupees lakh?
+8113.2s 375 RIGHT: 5,44,434.13 [both readings agree] [['kosamattam_2026', 120]] 193s, 13 new calls | expected 5,44,434.13 (135 min)
+8184.1s 376 Patram read kosamattam_2026 page 878
+8190.7s 377 [blind | submitted] 25/45 What was the profit for the year ended March 31, 2025 of Kosamattam Finance, in rupees lakh?
+8190.7s 378 RIGHT: 12,706.00 [both readings agree] [['kosamattam_2026', 120]] 78s, 4 new calls | expected 12,706.00 (136 min)
+8269.7s 379 Patram read kosamattam_2026 page 790
+8275.7s 380 Patram read kosamattam_2026 page 747
+8275.7s 381 [blind | submitted] 26/45 What were the employee benefits expenses of Kosamattam Finance for the year ended March 31, 2024, in rupees lakh?
+8275.7s 382 RIGHT: 10,895.85 [both readings agree] [['kosamattam_2026', 747]] 85s, 3 new calls | expected 10,895.85 (137 min)
+8363.1s 383 Patram read kosamattam_2026 page 121
+8375.4s 384 [blind | submitted] 27/45 What were the debt securities of Kosamattam Finance in its balance sheet as at March 31, 2025, in rupees lakh?
+8375.4s 385 RIGHT: 2,45,230.54 [both readings agree] [['kosamattam_2026', 120]] 100s, 5 new calls | expected 2,45,230.54 (139 min)
+8459.0s 386 Patram read chemmanur_2026 page 441
+8464.8s 387 Patram read chemmanur_2026 page 434
+8563.1s 388 Patram read chemmanur_2026 page 377
+8569.0s 389 [blind | submitted] 28/45 What were the total assets of Chemmanur Credits as at March 31, 2024, in rupees lakh?
+8569.0s 390 RIGHT: 63,504.48 [both readings agree] [['chemmanur_2026', 377]] 194s, 13 new calls | expected 63,504.48 (142 min)
+8626.0s 391 Patram read chemmanur_2026 page 448
+8631.7s 392 [blind | submitted] 29/45 What were the finance costs of Chemmanur Credits for the year ended March 31, 2024, in rupees lakh?
+8631.7s 393 RIGHT: 4,857.20 [both readings agree] [['chemmanur_2026', 448]] 63s, 3 new calls | expected 4,857.20 (143 min)
+8631.8s 394 Patram read chemmanur_2026 page 478
+8702.8s 395 Patram read chemmanur_2026 page 506
+8753.5s 396 Patram read chemmanur_2026 page 447
+8754.3s 397 [blind | submitted] 30/45 What was the total income of Chemmanur Credits for the year ended March 31, 2022, in rupees lakh?
+8754.3s 398 RIGHT: 7,349.16 [first reading only] [['chemmanur_2026', 478]] 123s, 5 new calls | expected 7,349.16 (145 min)
+8755.6s 399 Patram read chemmanur_2026 page 443
+8755.6s 400 [blind | submitted] 31/45 What were the subordinated liabilities of Chemmanur Credits as at March 31, 2023, in rupees lakh?
+8755.6s 401 WRONG: 17,713.95 [confirmed on a third look] [['chemmanur_2026', 443]] 1s, 1 new calls | expected 17,589.30 (145 min)
+8755.8s 402 [blind | submitted] 32/45 What were the finance costs of Chemmanur Credits for the quarter ended December 31, 2025, in rupees lakh?
+8755.8s 403 RIGHT: 1,969.92 [both readings agree] [['chemmanur_2026', 284]] 0s, 0 new calls | expected 1,969.92 (145 min)
+8756.2s 404 Patram read klm_2026 page 385
+8756.7s 405 [blind | submitted] 33/45 Which pays the higher coupon on its 24-month NCD with monthly interest, KLM Axiva Finvest or Kosamattam Finance?
+8756.7s 406 RIGHT: Klm Axiva Finvest Limited [compared in code] [['klm_2026', 374], ['kosamattam_2026', 591]] 1s, 0 new calls | expected KLM!!Kosamattam (145 min)
+8757.8s 407 [blind | submitted] 34/45 Which opened first, the Kosamattam Finance issue or the Chemmanur Credits issue?
+8757.8s 408 RIGHT: Kosamattam Finance Limited [compared in code] [['kosamattam_2026', 1], ['chemmanur_2026', 1]] 1s, 0 new calls | expected Kosamattam!!Chemmanur (145 min)
+8758.5s 409 [blind | submitted] 35/45 Which pays the higher coupon on its 36-month NCD with monthly interest, KLM Axiva Finvest or Chemmanur Credits?
+8758.5s 410 RIGHT: Chemmanur Credits And Investments Limited [compared in code] [['klm_2026', 374], ['chemmanur_2026', 185]] 1s, 0 new calls | expected Chemmanur!!KLM (145 min)
+8797.1s 411 Patram read klm_2026 page 187
+8829.4s 412 Patram read klm_2026 page 179
+8834.7s 413 [blind | submitted] 36/45 KLM Axiva Finvest का इश्यू किस तारीख को खुलता है?
+8834.7s 414 RIGHT: MONDAY, AUGUST 17, 2026 [both readings agree] [['klm_2026', 1]] 76s, 9 new calls | expected August 17, 2026|August 17 2026|17 August 2026 (147 min)
+9018.5s 415 Patram read kosamattam_2026 page 687
+9120.1s 416 Patram read kosamattam_2026 page 939
+9126.7s 417 [blind | submitted] 37/45 Kosamattam Finance के NCD इश्यू का डिबेंचर ट्रस्टी कौन है?
+9126.7s 418 RIGHT: VISTRA ITCL (INDIA) LIMITED [both readings agree] [['kosamattam_2026', 1]] 292s, 7 new calls | expected Vistra (152 min)
+9152.2s 419 [blind | submitted] 38/45 Kosamattam Finance के 60 महीने वाले NCD पर कूपन दर कितनी है?
+9152.2s 420 RIGHT: 10.00% [both readings agree] [['kosamattam_2026', 688]] 26s, 7 new calls | expected 10.00 (152 min)
+9219.8s 421 Patram read chemmanur_2026 page 254
+9296.1s 422 Patram read chemmanur_2026 page 213
+9367.9s 423 Patram read chemmanur_2026 page 41
+9465.4s 424 Patram read chemmanur_2026 page 149
+9471.6s 425 [blind | submitted] 39/45 Chemmanur Credits इश्यू का लीड मैनेजर कौन है?
+9471.6s 426 RIGHT: VIVRO [first reading only] [['chemmanur_2026', 1]] 319s, 14 new calls | expected Vivro (157 min)
+9551.0s 427 Patram read chemmanur_2026 page 451
+9556.7s 428 [blind | submitted] 40/45 31 मार्च 2023 को समाप्त वर्ष के लिए Chemmanur Credits का शुद्ध लाभ कितना था?
+9556.7s 429 WRONG: 38.61 [both readings agree] [['chemmanur_2026', 451]] 85s, 6 new calls | expected 80.18 (159 min)
+9564.6s 430 [blind | submitted] 41/45 31 मार्च 2024 को Kosamattam Finance की कुल संपत्ति कितनी थी?
+9564.6s 431 RIGHT: 5,98,578.48 [both readings agree] [['kosamattam_2026', 120]] 8s, 3 new calls | expected 5,98,578.48 (159 min)
+9571.2s 432 [blind | submitted] 42/45 What is the coupon on the 84-month KLM Axiva Finvest NCD?
+9571.2s 433 RIGHT: NOT FOUND [not found] [] 7s, 3 new calls | expected NOT FOUND (159 min)
+9572.3s 434 Patram read kosamattam_2026 page 940
+9654.2s 435 Patram read kosamattam_2026 page 110
+9741.3s 436 Patram read kosamattam_2026 page 513
+9742.4s 437 [blind | submitted] 43/45 What rating did CARE give the Kosamattam Finance NCDs offered in this issue?
+9742.4s 438 WRONG: IND A [first reading only] [['kosamattam_2026', 110]] 171s, 4 new calls | expected NOT FOUND (162 min)
+9742.8s 439 Patram read chemmanur_2026 page 261
+9742.8s 440 Patram read chemmanur_2026 page 259
+9742.9s 441 Patram read chemmanur_2026 page 257
+9749.7s 442 [blind | submitted] 44/45 What is the coupon on the 48-month Chemmanur Credits NCD?
+9749.7s 443 RIGHT: NOT FOUND [not found] [] 7s, 3 new calls | expected NOT FOUND (162 min)
+9749.9s 444 Patram read chemmanur_2026 page 303
+9750.1s 445 Patram read chemmanur_2026 page 304
+9824.6s 446 Patram read chemmanur_2026 page 200
+9915.7s 447 Patram read klm_2026 page 229
+9916.8s 448 [blind | submitted] 45/45 Who is the debenture trustee for the Shriram Finance NCD issue?
+9916.8s 449 RIGHT: NOT FOUND [not found] [] 167s, 4 new calls | expected NOT FOUND (165 min)
+9916.8s 450 
+9916.8s 451 === blind | submitted: right 35/45, wrong 5, refused 5, errors 0 | NOT FOUND answers that needed new work took [7, 7, 7, 7, 10, 167, 187, 194] s
+9916.8s 452 
+9916.9s 453 version 2              right 39/45, wrong 2, refused 4 | fact 8/10, table 7/10, accounts 11/12, comparison 3/3, hindi 6/6, unanswerable 4/4
+9916.9s 454 submitted              right 35/45, wrong 5, refused 5 | fact 8/10, table 7/10, accounts 9/12, comparison 3/3, hindi 5/6, unanswerable 3/4
+9916.9s 455 pdf text + tesseract   right 27/45, wrong 11, refused 7 | fact 5/10, table 5/10, accounts 5/12, comparison 2/3, hindi 6/6, unanswerable 4/4
+9916.9s 456 version 2 against submitted: only version 2 right 4, only the other right 0, exact McNemar p = 0.1250
+9916.9s 457 version 2 against pdf text + tesseract: only version 2 right 12, only the other right 0, exact McNemar p = 0.0005
+9916.9s 458 Version 2, seconds per question: middle 96 | longest 891
+9916.9s 459 Multilingual model in use: True | errors: 0 | model calls: 550
+9922.9s 460 /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+9922.9s 461 cells[i][c] = re.sub('\\\\\|', '|', cell)
+9923.1s 462 /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+9923.1s 463 text = re.sub(r'_', '\_', text) # Escape underscores in display text
+9924.0s 464 [NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+9924.1s 465 [NbConvertApp] Writing 471726 bytes to __notebook__.ipynb
+9926.8s 466 [NbConvertApp] Converting notebook __notebook__.ipynb to html
+9927.7s 467 [NbConvertApp] Writing 1034373 bytes to __results__.html

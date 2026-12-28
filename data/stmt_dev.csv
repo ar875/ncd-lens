@@ -1,0 +1,16 @@
+id,doc,page,type,split,question,answer
+s01,nido_2024,468|350,scan,dev,"What were the total assets of Nido Home Finance as at March 31, 2023, in rupees million?","37,862.38"
+s02,nido_2024,588|468,scan,dev,"What were the total assets of Nido Home Finance as at March 31, 2022, in rupees million?","39,566.59"
+s03,nido_2024,469|351,scan,dev,"What were the finance costs of Nido Home Finance for the year ended March 31, 2023, in rupees million?","2,958.77"
+s04,nido_2024,589|469,scan,dev,"What was the profit for the year ended March 31, 2022 of Nido Home Finance, in rupees million?",138.07
+s05,nido_2024,351,scan,dev,"What was the employee benefits expense of Nido Home Finance for the year ended March 31, 2024, in rupees million?",726.54
+s06,nido_2024,350,scan,dev,"What were the borrowings (other than debt securities) of Nido Home Finance as at March 31, 2024, in rupees million?","6,710.79"
+s07,ugro,394,scan,dev,"What was the total income of Ugro Capital for the year ended March 31, 2024, in rupees lakh?","1,08,168.12"
+s08,ugro,490|394,scan,dev,"What was the profit for the year ended March 31, 2023 of Ugro Capital, in rupees lakh?","3,977.64"
+s09,ugro,490|394,scan,dev,"What were the finance costs of Ugro Capital in FY 2022-23, in rupees lakh?","29,327.40"
+s10,ugro,586,scan,dev,"What were the total assets of Ugro Capital as at March 31, 2022, in rupees lakh?","2,85,422.56"
+s11,ugro,587,scan,dev,"What were the total expenses of Ugro Capital for the year ended March 31, 2021, in rupees lakh?","14,120.93"
+s12,indel_2026,264,scan,dev,"What were the borrowings (other than debt securities) of Indel Money as at March 31, 2025, in rupees lakh?","43,527.88"
+s13,indel_2026,265,scan,dev,"What was the profit for the year ended March 31, 2025 of Indel Money, in rupees lakh?","4,457.64"
+s14,icl_fincorp_2024,887,scan,dev,"What was the total of the consolidated balance sheet of ICL Fincorp as at March 31, 2021, in rupees?","3,74,68,49,083|3,74,68,49,093"
+s15,icl_fincorp_2024,966,scan,dev,"What was the total of the standalone balance sheet of ICL Fincorp as at March 31, 2021, in rupees?","3,86,22,76,163"
