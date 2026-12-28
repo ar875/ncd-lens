@@ -32,7 +32,7 @@ NCD-Lens alone was right on 12 questions, the baseline alone on none (exact McNe
 
 **What the last changes added.** Two things were added just before this test: reading the headings of financial statements (which statement, which year, standalone or consolidated) and a finance word list plus a multilingual page search for Hindi questions. Without them, NCD-Lens scored 35 of 45 on the same questions. A gap of 4 to 0 is too small to be sure of (p = 0.13).
 
-The questions and answer key were drafted with an AI assistant's help, from the PDFs. My own check of this key by hand is not finished yet.
+The questions and answer key were drafted with an AI assistant's help, from the PDFs. After the run I checked all 45 answers in the key against the PDFs by hand and found no errors.
 
 ### Earlier tests
 Tables 1 to 5 were measured before those last changes, and are kept as first recorded. The final code was then run again on most of these questions to check that nothing broke: Capri and IIFL 29 of 30, Edelweiss and Indel 26 of 30, FinanceBench 17 of 29, other documents 27 of 27. Those questions had been seen by then, so the re-check is not a test.

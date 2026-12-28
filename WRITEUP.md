@@ -43,5 +43,5 @@ These were run before the last changes (statement headings and Hindi search), an
 - One character can matter. In an earlier test it read the rating "IND A-" as "IND A", and both readings agreed.
 - Calculations: 5 of 13 on FinanceBench, with errors such as giving a ratio as a percentage.
 - Speed: on two free T4 GPUs, usually about 1.5 minutes a question, and up to 15 minutes before saying NOT FOUND.
-- The test sets are small. Questions and answer keys were drafted with an AI assistant. I checked all 30 Edelweiss and Indel answers by hand and found no errors. My hand check of the final 45 is not finished yet.
+- The test sets are small. Questions and answer keys were drafted with an AI assistant. I checked the answer keys for the final 45 questions and the 30 Edelweiss and Indel questions by hand, and found no errors.
 - Hindi is the only Indian language tested.
